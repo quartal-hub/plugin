@@ -45,7 +45,7 @@
   },
   "devDependencies": {
     "@quartal/plugin-embed": "workspace:*",
-    "@quartal/ui-core": "1.4.2",
+    "@quartal/ui-core": "1.6.0",
     "@vitejs/plugin-vue": "^6.0.10",
     "redoc": "^3.0.1",
     "swagger-ui-dist": "^5.34.1",
