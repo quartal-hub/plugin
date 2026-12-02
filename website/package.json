@@ -18,7 +18,7 @@
   "dependencies": {
     "@astrojs/vue": "^7.1.2",
     "@quartal/plugin-docs-web": "workspace:*",
-    "@quartal/ui-core": "1.4.2",
+    "@quartal/ui-core": "1.6.0",
     "astro": "^7.4.4",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.2",

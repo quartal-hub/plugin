@@ -113,8 +113,8 @@ importers:
         specifier: workspace:*
         version: link:../plugin-embed
       '@quartal/ui-core':
-        specifier: 1.4.2
-        version: 1.4.2(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.62.2)(vite@8.3.5(@types/node@22.20.1)(esbuild@0.28.2)(sass@1.108.1)(yaml@2.9.1))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        specifier: 1.6.0
+        version: 1.6.0(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.62.2)(vite@8.3.5(@types/node@22.20.1)(esbuild@0.28.2)(sass@1.108.1)(yaml@2.9.1))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       '@vitejs/plugin-vue':
         specifier: ^6.0.10
         version: 6.0.10(vite@8.3.5(@types/node@22.20.1)(esbuild@0.28.2)(sass@1.108.1)(yaml@2.9.1))(vue@3.5.44(typescript@6.0.3))
@@ -389,8 +389,8 @@ importers:
         specifier: workspace:*
         version: link:../@quartal/plugin-docs-web
       '@quartal/ui-core':
-        specifier: 1.4.2
-        version: 1.4.2(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.62.2)(vite@8.3.5(@types/node@22.20.1)(esbuild@0.28.2)(sass@1.108.1)(yaml@2.9.1))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        specifier: 1.6.0
+        version: 1.6.0(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.62.2)(vite@8.3.5(@types/node@22.20.1)(esbuild@0.28.2)(sass@1.108.1)(yaml@2.9.1))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       astro:
         specifier: ^7.4.4
         version: 7.4.4(@types/node@22.20.1)(@vercel/functions@3.9.8(ws@8.22.0))(esbuild@0.28.2)(sass@1.108.1)(yaml@2.9.1)
@@ -1978,14 +1978,11 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@quartal/core@1.4.0':
-    resolution: {integrity: sha512-z+A5Zq6XsXYBx3EVXKeJL+Jj+w2hRDP89aKzscL9tHmZsmQ0x1nO8fIK+j7PYJakAFKYJTb5xWIKEOhI4PR+rg==}
-
   '@quartal/core@1.5.1':
     resolution: {integrity: sha512-2w0VkT7sqUSMzNb8qaD87n0DuIPc40jZQwUCRyvq4ba9IKe18Q7Bf4dRm2Gk4P3oijTCfvV8KP/HB8yWvjkZDA==}
 
-  '@quartal/ui-core@1.4.2':
-    resolution: {integrity: sha512-mEVoh1doA/w4I+c/XV+mpRlXCuLsMz6XHOUq2YF6Mb3wzmVkuWSfL3f47PuJ1hpov2HVIKFY8KrB4KfBJLesZg==}
+  '@quartal/ui-core@1.6.0':
+    resolution: {integrity: sha512-rEH7LidTIfJgodpGq6cAg47EjXsvN9Z9s57wKarB8gA/dkVdPM4dzpRfCld0xZuXpnE0rstkG5d08/aQjvVsdA==}
     peerDependencies:
       vue: ^3.5.32
       vue-router: ^5.0.4
@@ -6640,21 +6637,15 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@quartal/core@1.4.0':
-    dependencies:
-      dayjs: 1.11.23
-      dayjs-business-time: 1.0.4
-      snarkdown: 2.0.0
-
   '@quartal/core@1.5.1':
     dependencies:
       dayjs: 1.11.23
       dayjs-business-time: 1.0.4
       snarkdown: 2.0.0
 
-  '@quartal/ui-core@1.4.2(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.62.2)(vite@8.3.5(@types/node@22.20.1)(esbuild@0.28.2)(sass@1.108.1)(yaml@2.9.1))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
+  '@quartal/ui-core@1.6.0(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.62.2)(vite@8.3.5(@types/node@22.20.1)(esbuild@0.28.2)(sass@1.108.1)(yaml@2.9.1))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))':
     dependencies:
-      '@quartal/core': 1.4.0
+      '@quartal/core': 1.5.1
       markdown-it: 14.3.3
       reka-ui: 2.11.0(vue@3.5.44(typescript@6.0.3))
       vue: 3.5.44(typescript@6.0.3)
