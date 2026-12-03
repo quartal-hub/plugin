@@ -15,6 +15,4 @@ export type { HubFileSnapshot } from "./HubFileSnapshot.ts";
 export type { HubFileTransfer } from "./HubFileTransfer.ts";
 export type { HubFileVersion } from "./HubFileVersion.ts";
 export type { HubFileWriteResult } from "./HubFileWriteResult.ts";
-export type { HubSecret } from "./HubSecret.ts";
-export type { HubSecretInfo } from "./HubSecretInfo.ts";
 export type { HubSelectedCompany } from "./HubSelectedCompany.ts";

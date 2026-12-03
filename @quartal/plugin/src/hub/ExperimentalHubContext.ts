@@ -6,10 +6,9 @@ import { HubApiClient } from "./HubApiClient.ts";
 import { HubCompanies } from "./HubCompanies.ts";
 import { HubFiles } from "./HubFiles.ts";
 import { HubFsSource } from "./HubFsSource.ts";
-import { HubSecrets } from "./HubSecrets.ts";
 
 /**
- * The Quartal Hub services, called as the current user: their companies, their secrets and the
+ * The Quartal Hub services, called as the current user: their companies and the
  * companies' files. Get one per tool call with `getExperimentalHubContext(ctx)`.
  *
  * Available only in a plugin with `auth: "quartal-hub"`: the services accept the user's Quartal
@@ -31,8 +30,6 @@ import { HubSecrets } from "./HubSecrets.ts";
 export class ExperimentalHubContext {
   /** The user's companies, an Advisory's customers, and the selected company. */
   readonly companies: HubCompanies;
-  /** The user's own secrets. */
-  readonly secrets: HubSecrets;
   /** The files of a company — reading, writing, search and the change feed: by default the selected company. */
   readonly files: HubFiles;
 
@@ -49,7 +46,6 @@ export class ExperimentalHubContext {
     }
     const iam = new HubApiClient(EXPERIMENTAL_HUB_SERVICE_URLS.iam, ctx.token);
     this.companies = new HubCompanies(iam, ctx.uid);
-    this.secrets = new HubSecrets(iam);
     this.files = new HubFiles(new HubApiClient(EXPERIMENTAL_HUB_SERVICE_URLS.files, ctx.token), this.companies);
   }
 

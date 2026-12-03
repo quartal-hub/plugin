@@ -19,8 +19,6 @@ export type {
   HubFileTransfer,
   HubFileVersion,
   HubFileWriteResult,
-  HubSecret,
-  HubSecretInfo,
   HubSelectedCompany,
 } from "./hub/index.ts";
 export type {

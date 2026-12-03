@@ -109,7 +109,6 @@ export { HubCompanies } from "./hub/HubCompanies.ts";
 export { HubFiles } from "./hub/HubFiles.ts";
 export type { HubFilesOwnerOption, HubFileWriteOptions } from "./hub/HubFiles.ts";
 export { HubFsSource } from "./hub/HubFsSource.ts";
-export { HubSecrets } from "./hub/HubSecrets.ts";
 export type {
   HubCompany,
   HubCompanyAvatar,
@@ -128,8 +127,6 @@ export type {
   HubFileTransfer,
   HubFileVersion,
   HubFileWriteResult,
-  HubSecret,
-  HubSecretInfo,
   HubSelectedCompany,
 } from "./model/index.ts";
 

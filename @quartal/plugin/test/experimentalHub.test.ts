@@ -124,31 +124,6 @@ describe("HubCompanies", () => {
   });
 });
 
-describe("HubSecrets", () => {
-  it("lists, gets, stores and deletes the user's secrets", async () => {
-    respond = (call) => {
-      if (call.method === "PUT") return json({ name: "api-key", kind: "api-key", metadata: {} });
-      if (call.method === "DELETE") return json({ removed: true });
-      if (call.url.pathname === "/api/secrets") return json({ secrets: [{ name: "api-key" }] });
-      return json({ secret: null });
-    };
-    const { secrets } = getExperimentalHubContext(ctx);
-    expect(await secrets.list()).toEqual([{ name: "api-key" }]);
-    expect(await secrets.get("missing")).toBeNull();
-    expect(await secrets.put("api-key", { kind: "api-key", value: "s3cret" })).toMatchObject({ name: "api-key" });
-    expect(await secrets.delete("api-key")).toBe(true);
-
-    expect(calls.map((c) => `${c.method} ${c.url.pathname}`)).toEqual([
-      "GET /api/secrets",
-      "GET /api/secrets/missing",
-      "PUT /api/secrets/api-key",
-      "DELETE /api/secrets/api-key",
-    ]);
-    expect(calls[2].body).toEqual({ kind: "api-key", value: "s3cret" });
-    expect(calls[2].headers["Content-Type"]).toBe("application/json");
-  });
-});
-
 describe("HubFiles", () => {
   it("reads the selected company's files by default", async () => {
     respond = (call) => {
