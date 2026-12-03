@@ -1,5 +1,12 @@
 # @quartal/plugin-vue
 
+## 2.0.0-beta.1
+
+### Patch Changes
+
+- Updated dependencies [ac8ff3e]
+  - @quartal/plugin@2.0.0-beta.1
+
 ## 2.0.0-beta.0
 
 ### Major Changes
