@@ -1,6 +1,6 @@
 ---
 title: "Quartal Hub context (experimental)"
-description: "Call the Quartal Hub services — the user's companies, secrets and files — from a tool, as the signed-in user."
+description: "Call the Quartal Hub services — the user's companies and files — from a tool, as the signed-in user, and read the plugin's settings."
 section: reference
 order: 4
 ---
@@ -19,7 +19,7 @@ signed-in user:
 | Service | What it gives a tool |
 | --- | --- |
 | `companies` | The companies the user is linked to, an Advisory's customers, and the company the user has selected to work in |
-| `secrets` | The user's own secrets for integrations: passwords, API keys, certificates |
+| Settings | The plugin's settings and secrets, set by the Advisory in the Hub: `getHubConfig()` of `@quartal/hub-plugin` (below) |
 | `files` | A company's drives, folders and files: reading, writing, versions, search and the change feed |
 | `fsSource()` | The same files as a `QFsSource` of `@quartal/core` |
 
@@ -100,23 +100,83 @@ selection:
 - In a widget, report the user's choice to the model with the MCP Apps `updateModelContext` call,
   and let the widget's tool store it with `setSelected`.
 
-## Secrets
+## Settings and secrets
 
-The user's own secrets, addressed by name (unique per user). No call can reach another user's
-secrets.
+A plugin that runs in Quartal Hub does not store API keys, passwords or other settings itself.
+It **declares** its settings, and the Advisory that uses the plugin sets their values in the Hub.
+The plugin then **reads** the values that apply to the company and channel a tool call runs for.
+Settings are part of `@quartal/hub-plugin`, Quartal Hub's extension of Quartal Plugin, not of the
+experimental context.
 
-| Method | Returns |
-| --- | --- |
-| `list()` | Names, kinds and metadata — never the values |
-| `get(name)` | The secret with its value, or `null` |
-| `put(name, { kind, value, metadata? })` | Stores the secret, replacing one of the same name |
-| `delete(name)` | Whether a secret of that name existed |
+### Declaring settings
 
-```ts
-const apiKey = (await getExperimentalHubContext(ctx).secrets.get("acme-api-key"))?.value;
+Add `com.quartal.hub/configuration.json` at the plugin's root. Like every
+[extension directory](/docs/reference/plugin-outputs/), it is served at the same path and packaged with
+the plugin. The format is a JSON Schema subset in the manner of VS Code's
+`contributes.configuration`:
+
+```json
+{
+  "$schema": "https://hub.quartal.com/schemas/configuration-1.0.schema.json",
+  "title": "Acme",
+  "properties": {
+    "apiUrl":    { "type": "string", "format": "uri", "default": "https://api.acme.example", "levels": ["advisory"] },
+    "clientId":  { "type": "string", "title": "Client id", "required": true },
+    "apiKey":    { "type": "string", "title": "API key", "required": true, "secret": "hint" },
+    "mode":      { "type": "string", "enum": ["draft", "post"], "default": "draft", "levels": ["company", "channel"] }
+  }
+}
 ```
 
-Never return a secret's value in a tool result: everything a tool returns reaches the model.
+| Keyword | Meaning |
+| --- | --- |
+| `type` | `string`, `number`, `integer`, `boolean` or `json` (any JSON value) |
+| `title`, `description` | The label and help text in the Hub: one text, or one per language (`{ "fi": …, "en": …, "sv": … }`) |
+| `default` | The value when nobody sets one. A secret has no default |
+| `required` | The plugin does not work without a value. The Hub warns until one is set |
+| `secret` | `hidden`: the value is never shown again. `hint`: the first three characters are shown, as for client secrets in Microsoft Entra ID |
+| `levels` | Where the value may be set: `advisory`, `company`, `channel` (default: all three) |
+| `enum`, `enumDescriptions`, `pattern`, `minimum`, `maximum`, `format` (`uri`, `email`, `multiline`), `order`, `deprecationMessage` | As in VS Code |
+
+### Levels
+
+An Advisory sets a value for itself, for one customer company, or for one channel. A tool call
+gets the most specific value that is set: **channel, then company, then Advisory, then the
+`default`**. A value is replaced whole and is never merged with the value of another level. A
+secret's value never comes back to the Hub's UI. The Hub shows only that it is set, plus its first
+characters for a `hint` secret.
+
+### Reading the values
+
+```ts
+import type { QuartalPluginContext } from "@quartal/plugin-core";
+import { getHubConfig } from "@quartal/hub-plugin";
+
+export class Invoices {
+  /** Sends the invoice to Acme. */
+  static async send(input: { id: string }, ctx: QuartalPluginContext) {
+    const config = await getHubConfig(ctx);
+    const apiKey = config.require<string>("apiKey");          // throws when it has no value
+    const mode = config.get<"draft" | "post">("mode");       // the value, or undefined
+    // … call Acme with apiKey; never return it
+  }
+}
+```
+
+`getHubConfig(ctx)` sends the tool call's token to the Hub. The company is the one the token acts
+for. When a Quartal Hub agent calls the tool, its token also names the channel the agent answers
+in, and the Hub gives that channel's values. The plugin's own id and the Hub's address come from the environment that Quartal Hub's plugin
+host sets (`HUB_PLUGIN_ID`, `MESSAGES_API_URL`). A plugin that runs elsewhere passes them:
+`getHubConfig(ctx, { plugin, apiUrl })`. Options `company`, `channel` and `advisory` choose the
+values explicitly. `config.requireAll()` throws one error naming every required setting without
+a value, and `config.missing` lists them.
+
+Never return a setting's secret value in a tool result: everything a tool returns reaches the
+model.
+
+A plugin can also have **environment variables**, set where it runs. They are the same for
+every company and channel, so use them for values that belong to the deployment, such as a
+signing key. Use settings for anything a company or a channel may set differently.
 
 ## Files
 

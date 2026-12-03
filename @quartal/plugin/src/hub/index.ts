@@ -1,6 +1,6 @@
 /**
  * `@quartal/plugin/hub` — EXPERIMENTAL access to the Quartal Hub services from a tool: the
- * user's companies, their secrets and the companies' files, called as the signed-in user.
+ * user's companies and the companies' files, called as the signed-in user.
  * Available only in a plugin with `auth: "quartal-hub"`.
  * @experimental A prototype; the services, their URLs and this API will change.
  * @module
@@ -21,7 +21,6 @@ export {
 export type { HubFileRef, HubFileRefParts } from "./hubFileRef.ts";
 export type { HubFilesOwnerOption, HubFileWriteOptions } from "./HubFiles.ts";
 export { HubFsSource } from "./HubFsSource.ts";
-export { HubSecrets } from "./HubSecrets.ts";
 export type {
   HubCompany,
   HubCompanyAvatar,
@@ -40,7 +39,5 @@ export type {
   HubFileTransfer,
   HubFileVersion,
   HubFileWriteResult,
-  HubSecret,
-  HubSecretInfo,
   HubSelectedCompany,
 } from "../model/index.ts";

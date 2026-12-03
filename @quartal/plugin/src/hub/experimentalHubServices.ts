@@ -5,7 +5,7 @@
  * @experimental The URLs and their configuration will change.
  */
 export const EXPERIMENTAL_HUB_SERVICE_URLS = {
-  /** Quartal IAM API: the user's companies, their customers and the user's secrets. */
+  /** Quartal IAM API: the user's companies and their customers. */
   iam: "https://iam-api.test.qrtl.com",
   /** Quartal Files: a company's drives, folders and files. */
   files: "https://files-plugin.quartal.site",
