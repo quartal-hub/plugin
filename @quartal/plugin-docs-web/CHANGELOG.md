@@ -1,5 +1,11 @@
 # @quartal/plugin-docs-web
 
+## 2.0.0-beta.1
+
+### Patch Changes
+
+- 12cffce: The docs UI's JSON editors load Monaco from `code.quartal.com` (`@quartal/ui-core` 1.6.0).
+
 ## 2.0.0-beta.0
 
 ### Major Changes
