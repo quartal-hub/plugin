@@ -1,5 +1,5 @@
 /** Default Bootstrap skin when the manifest omits `style.skin`. */
-export const DEFAULT_DOCS_SKIN_URL = "https://cdn.quartal.com/skins/default.css";
+export const DEFAULT_DOCS_SKIN_URL = "https://hub-cdn.test.quartal.net/skins/quartal.css";
 
 const SKIN_LINK_ID = "plugin-docs-web-skin";
 

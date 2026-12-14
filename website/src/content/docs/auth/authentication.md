@@ -68,7 +68,7 @@ to `pnpm create @quartal/plugin`).
 
 ### Logging in on the docs site
 
-An authenticated plugin's docs site shows a **Log in** button in the top bar. It runs the same
+An authenticated plugin's docs site shows a **Log in** button at the foot of the sidebar. It runs the same
 OAuth flow MCP clients use — authorization code + PKCE with a CIMD client:
 
 - A **deployed plugin is its own OAuth client**: it serves its client metadata document at

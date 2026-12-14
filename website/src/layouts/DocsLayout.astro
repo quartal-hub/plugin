@@ -1,13 +1,12 @@
 ---
 import { getCollection } from "astro:content";
-import DocsNav from "../components/DocsNav.astro";
 import { SECTIONS } from "../lib/sections.ts";
 import BaseLayout from "./BaseLayout.astro";
 
 interface Props {
   title: string;
   description?: string;
-  /** Collection id of the page being shown (highlights it in the sidebar). */
+  /** Collection id of the page being shown (puts its section in the page path). */
   currentId?: string;
 }
 const { title, description, currentId } = Astro.props;
@@ -16,32 +15,24 @@ const { title, description, currentId } = Astro.props;
 const entry = currentId ? (await getCollection("docs")).find((e) => e.id === currentId) : undefined;
 const section = entry && SECTIONS.find((s) => s.key === entry.data.section);
 ---
-<BaseLayout title={`${title} — Quartal Plugins`} description={description} currentId={currentId}>
-  <div class="container docs-layout">
-    <div class="row gy-4 gx-lg-5">
-      <!-- Below md the top bar's drawer (BaseLayout) replaces this sidebar. -->
-      <aside class="col-md-4 col-lg-3 d-none d-md-block">
-        <DocsNav currentId={currentId} class="qp-docs-nav" />
-      </aside>
-      <div class="col-md-8 col-lg-9">
-        <nav aria-label="Page path" class="site-path">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/">Home</a></li>
-            {entry ? (
-              <>
-                <li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
-                {section && <li class="breadcrumb-item active" aria-current="page">{section.title}</li>}
-              </>
-            ) : (
-              <li class="breadcrumb-item active" aria-current="page">Documentation</li>
-            )}
-          </ol>
-        </nav>
-        <article class="qp-doc">
-          <slot />
-        </article>
-      </div>
-    </div>
+<BaseLayout title={`${title} — Quartal Plugins`} description={description}>
+  <div class="docs-layout">
+    <nav aria-label="Page path" class="site-path">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        {entry ? (
+          <>
+            <li class="breadcrumb-item"><a href="/docs/">Documentation</a></li>
+            {section && <li class="breadcrumb-item active" aria-current="page">{section.title}</li>}
+          </>
+        ) : (
+          <li class="breadcrumb-item active" aria-current="page">Documentation</li>
+        )}
+      </ol>
+    </nav>
+    <article class="qp-doc">
+      <slot />
+    </article>
   </div>
   <script>
     import { createApp } from "vue";

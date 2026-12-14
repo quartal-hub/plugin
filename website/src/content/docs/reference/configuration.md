@@ -63,7 +63,7 @@ describes how they shape the docs site and what a skin must contain.
 | Option | Type | Purpose |
 |---|---|---|
 | `style.logo` | `string` | Logo URL for the docs front page (at least 300px wide). Defaults to the Quartal logo. |
-| `style.skin` | `string` | URL of the skin CSS, injected into the docs site shell: one self-contained Bootstrap 5.3 stylesheet that also includes Bootstrap Icons 1.13.1. Defaults to `https://cdn.quartal.com/skins/default.css`. |
+| `style.skin` | `string` | URL of the skin CSS, injected into the docs site shell: one self-contained Bootstrap 5.3 stylesheet that also includes Bootstrap Icons 1.13.1. Defaults to `https://hub-cdn.test.quartal.net/skins/quartal.css`. |
 | `style.icons` | array | Icons in the MCP icon schema: `{ src, mimeType?, sizes?, theme? }`. Icon bytes are served from `/icons/{index}` on the plugin's own host. |
 
 ### `auth`

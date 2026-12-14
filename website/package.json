@@ -2,7 +2,7 @@
   "name": "@quartal/website",
   "type": "module",
   "version": "0.0.1",
-  "description": "quartal-plugins.com — marketing and documentation web site for Quartal Plugins.",
+  "description": "quartal-plugins.com \u2014 marketing and documentation web site for Quartal Plugins.",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -20,11 +20,7 @@
     "@quartal/plugin-docs-web": "workspace:*",
     "@quartal/ui-core": "1.6.0",
     "astro": "^7.4.4",
-    "bootstrap": "^5.3.8",
-    "bootstrap-icons": "^1.13.2",
-    "vue": "^3.5.44"
-  },
-  "devDependencies": {
-    "sass": "^1.108.1"
+    "vue": "^3.5.44",
+    "vue-router": "^5.4.0"
   }
 }
