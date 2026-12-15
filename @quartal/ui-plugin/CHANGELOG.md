@@ -1,5 +1,34 @@
 # @quartal/ui-plugin
 
+## 2.0.0
+
+### Major Changes
+
+- bd98c1f: Version 2: Quartal Plugins on the stateless MCP 2026-07-28 feature set — skills over MCP, elicitation, general resources and Quartal Files references. The starter kit scaffolds plugins on `^2.0.0`.
+
+### Minor Changes
+
+- 11a2d42: The default skin is the Quartal skin (`https://cdn.quartal.com/skins/quartal.css`). The docs
+  site's navigation is a sidebar with the plugin's icon and title on top and the login button at its
+  foot; below the `lg` breakpoint a slim top bar opens it as a drawer. The sidebar navigation and the
+  About page's summary figures are flat and ruled, styled with the skin's variables.
+
+### Patch Changes
+
+- bd98c1f: Skills over MCP.
+  
+  - The main MCP server serves the plugin's `skills/` folder with the MCP Skills extension (`io.modelcontextprotocol/skills`): `skills/list`, `skills/get` and the `skill://<name>/<path>` resources, each skill with a SHA-256 file manifest. Skills are validated by the SDK's skill catalog (name equals folder, frontmatter, 512 files / 16 MiB); an invalid skill is left out with a warning.
+  - `GET /mcp/skills.json` mirrors `skills/list`. Skill files stay available at `/skills/<name>/<path>` and `/skills/<name>.zip`. There is no `/skills/catalog.json` and no `.skill` download.
+  - The MCP server is built on the SDK's `McpServer`; widgets are one `ui://widgets/{toolId}.html` resource template.
+  - `@quartal/plugin-core`: `ListSkillsResult`, `McpSkill`, `McpSkillResource` and `SkillFrontmatter` describe the MCP shapes; `PluginClient.getMcpSkills()` fetches the mirror and `skillHttpUrls()` maps an entry to its HTTP files and zip. `PluginLinks.skills` replaces `skillsCatalog`. `discoverSkills(baseDir)` and `skillsFromFileMap(files)` return `SkillEntry[]`; `registerSkillRoutes(app, root, { fileMap })` no longer takes a manifest.
+- Updated dependencies [bd98c1f]
+- Updated dependencies [bd98c1f]
+- Updated dependencies [bd98c1f]
+- Updated dependencies [bd98c1f]
+- Updated dependencies [bd98c1f]
+  - @quartal/plugin-core@2.0.0
+  - @quartal/plugin-embed@2.0.0
+
 ## 2.0.0-beta.0
 
 ### Major Changes
