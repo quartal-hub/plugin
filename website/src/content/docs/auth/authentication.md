@@ -40,7 +40,7 @@ the Quartal IAM server). It is zero-config by default — every plugin uses the 
 
 | What | Value |
 |---|---|
-| Issuer | The Quartal Hub test IAM server (currently `https://test-iam.salaxy.com/auth/realms/quartal`) |
+| Issuer | The Quartal Hub test IAM server (currently `https://iam2026.test.qrtl.com/auth/realms/quartal`) |
 | Scope | `quartal-hub-test` (plus the OIDC user-info scopes `profile email`) |
 | Audience | `https://hub.test.qrtl.com` (a fixed identifier, not a served URL) |
 | Resource (RFC 9728) | Derived from each request's origin — `http://localhost:4321` in dev, the deployed URL in production, with no configuration |

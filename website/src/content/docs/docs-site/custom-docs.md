@@ -66,7 +66,7 @@ export default defineQrtlConfig({
 
 The server injects the skin as the first stylesheet of the docs page
 (`<link id="plugin-docs-web-skin">`), so it loads before the app mounts and nothing flashes. The
-default is `https://hub-cdn.test.quartal.net/skins/quartal.css`.
+default is `https://cdn.quartal.com/skins/quartal.css`.
 
 ### What a skin must contain
 

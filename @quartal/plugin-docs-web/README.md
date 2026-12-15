@@ -29,7 +29,7 @@ npm install @quartal/plugin-docs-web
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Plugin</title>
-    <link rel="stylesheet" id="plugin-docs-web-skin" href="https://hub-cdn.test.quartal.net/skins/quartal.css" />
+    <link rel="stylesheet" id="plugin-docs-web-skin" href="https://cdn.quartal.com/skins/quartal.css" />
   </head>
   <body>
     <header>My own branding, navigation, anything.</header>

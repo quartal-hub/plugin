@@ -1,5 +1,5 @@
 /** Default Quartal Bootstrap skin (CDN). */
-export const DEFAULT_SKIN_URL = "https://hub-cdn.test.quartal.net/skins/quartal.css";
+export const DEFAULT_SKIN_URL = "https://cdn.quartal.com/skins/quartal.css";
 
 const SKIN_LINK_ID = "quartalSkin";
 
