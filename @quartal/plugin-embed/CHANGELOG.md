@@ -1,5 +1,11 @@
 # @quartal/plugin-embed
 
+## 2.0.0
+
+### Major Changes
+
+- bd98c1f: Version 2: Quartal Plugins on the stateless MCP 2026-07-28 feature set — skills over MCP, elicitation, general resources and Quartal Files references. The starter kit scaffolds plugins on `^2.0.0`.
+
 ## 2.0.0-beta.0
 
 ### Major Changes

@@ -1,5 +1,24 @@
 # @quartal/plugin-vue
 
+## 2.0.0
+
+### Major Changes
+
+- bd98c1f: Version 2: Quartal Plugins on the stateless MCP 2026-07-28 feature set — skills over MCP, elicitation, general resources and Quartal Files references. The starter kit scaffolds plugins on `^2.0.0`.
+
+### Patch Changes
+
+- Updated dependencies [6655d5d]
+- Updated dependencies [ac8ff3e]
+- Updated dependencies [11a2d42]
+- Updated dependencies [bd98c1f]
+- Updated dependencies [bd98c1f]
+- Updated dependencies [bd98c1f]
+- Updated dependencies [bd98c1f]
+- Updated dependencies [bd98c1f]
+- Updated dependencies [bd98c1f]
+  - @quartal/plugin@2.0.0
+
 ## 2.0.0-beta.0
 
 ### Major Changes
