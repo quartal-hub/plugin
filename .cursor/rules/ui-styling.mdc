@@ -25,4 +25,4 @@ Bootstrap is our shared vocabulary — known by designers, usable in Vue, React,
   - When colors are needed in custom CSS, use Bootstrap CSS variables (e.g. `var(--bs-primary)`, `var(--bs-body-color)`) — not hardcoded hex/rgb values.
 - **Non-overridable layout** (position, display, link underline removal): prefer Bootstrap utility classes (`d-flex`, `text-decoration-none`, …).
 - **Never use Vue `<style scoped>`** in component libraries.
-- **Default skin:** `https://cdn.quartal.com/skins/default.css` — load via `loadDefaultSkin()` or equivalent in Storybook and dev apps.
+- **Default skin:** `https://hub-cdn.test.quartal.net/skins/quartal.css` — load via `loadDefaultSkin()` or equivalent in Storybook and dev apps.

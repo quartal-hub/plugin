@@ -9,6 +9,8 @@ export default defineConfig({
   compressHTML: true,
   integrations: [
     vue({
+      // Installs the router the @quartal/ui-core navigation needs in every Vue island.
+      appEntrypoint: "/src/vueApp.ts",
       template: {
         compilerOptions: {
           // <qrtl-editor> & co. from code.quartal.com are web components, not Vue components.
@@ -17,16 +19,4 @@ export default defineConfig({
       },
     }),
   ],
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          // The skin (src/styles/quartal.scss) is Bootstrap 5 @import-style Sass; Bootstrap 5.3
-          // itself still raises these deprecations. They are not ours to fix until Bootstrap moves on.
-          quietDeps: true,
-          silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"],
-        },
-      },
-    },
-  },
 });

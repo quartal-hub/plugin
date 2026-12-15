@@ -23,12 +23,93 @@
   height: auto;
 }
 
+/* PluginLeftNavi: a ruled, flat list on the page background (the side navi of the Quartal skin).
+   Items are muted; the open section is in ink and bold; the current page is in ink, weight 600,
+   with an arrow. Nested levels are indented, not boxed. */
+.q-plugin-left-navi .list-group {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-border-color: var(--bs-border-color);
+  --bs-list-group-item-padding-x: 0;
+  --bs-list-group-item-padding-y: 0.5rem;
+  --bs-list-group-color: var(--bs-secondary-color);
+  --bs-list-group-action-color: var(--bs-secondary-color);
+  --bs-list-group-action-hover-color: var(--bs-emphasis-color);
+  --bs-list-group-action-hover-bg: transparent;
+  --bs-list-group-action-active-color: var(--bs-emphasis-color);
+  --bs-list-group-action-active-bg: transparent;
+  --bs-list-group-active-color: var(--bs-emphasis-color);
+  --bs-list-group-active-bg: transparent;
+  --bs-list-group-active-border-color: var(--bs-border-color);
+  --bs-list-group-disabled-bg: transparent;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.q-plugin-left-navi > .list-group {
+  border-top: 2px solid var(--bs-emphasis-color);
+}
+.q-plugin-left-navi .list-group-item {
+  text-decoration: none;
+}
+/* A section heading is a button inside a wrapper item: rule it like the flush items around it. */
+.q-plugin-left-navi .list-group-item .list-group-item {
+  border-width: 0 0 var(--bs-list-group-border-width);
+  border-radius: 0;
+}
 .q-plugin-left-navi .list-group-item.active {
   z-index: 1;
+  font-weight: 700;
+}
+.q-plugin-left-navi .q-plugin-left-navi__children {
+  --bs-list-group-item-padding-y: 0.3rem;
+  padding-left: 1rem;
+  font-size: 0.875rem;
+}
+.q-plugin-left-navi .q-plugin-left-navi__children .list-group-item.active {
+  font-weight: 600;
+}
+.q-plugin-left-navi .q-plugin-left-navi__children > .list-group-item.active:not(.q-plugin-left-navi__group)::after {
+  content: "→";
+  float: right;
+  margin-left: 0.5rem;
+}
+.q-plugin-left-navi .q-plugin-left-navi__children .list-group-item.q-plugin-left-navi__leaf {
+  padding-left: 1rem;
+}
+.q-plugin-left-navi button.list-group-item:disabled,
+.q-plugin-left-navi .list-group-item.disabled {
+  opacity: 0.55;
+}
+.q-plugin-left-navi__count {
+  margin-left: 0.35rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.8em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
-.q-plugin-left-navi button.list-group-item:disabled {
-  opacity: 0.55;
+/* PluginAbout: the summary as ruled figures, no coloured tiles. */
+.q-plugin-about__summary .q-plugin-about__figure {
+  display: block;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--bs-emphasis-color);
+  color: inherit;
+  text-decoration: none;
+}
+.q-plugin-about__summary .q-plugin-about__figure:hover .q-plugin-about__figure-label {
+  text-decoration: underline;
+}
+.q-plugin-about__figure-count {
+  display: block;
+  font-family: var(--bs-headings-font-family, inherit);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.q-plugin-about__figure-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--bs-secondary-color);
 }
 
 .q-plugin-swagger-view__ui .swagger-ui .btn.execute {

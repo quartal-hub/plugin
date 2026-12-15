@@ -1,0 +1,41 @@
+---
+import type { SitemapNode } from "@quartal/ui-core";
+
+interface Props {
+  nodes: SitemapNode[];
+  currentPath: string;
+}
+const { nodes, currentPath } = Astro.props;
+
+// The server-rendered twin of QLeftNavi type="list-2-level" (SiteSidebar.vue): the same markup and
+// classes, shown until the component mounts (@quartal/ui-core only runs in the browser) and to
+// crawlers. `selected` is the current page, `path` its ancestors; only the open section's pages show.
+const section = nodes.find((n) => n.children?.some((c) => c.path === currentPath));
+const current = section?.children?.find((c) => c.path === currentPath) ?? nodes.find((n) => n.path === currentPath);
+---
+<nav class="q-navi-level-2 q-site-sidebar">
+  <div class="list-group list-group-flush">
+    {nodes.map((node) => (
+      <>
+        <a
+          href={node.path}
+          class:list={["list-group-item list-group-item-action", { selected: node === current, path: node === current || node === section }]}
+        >
+          {node.title}
+        </a>
+        {node === section && (
+          <div class="list-group list-group-flush q-navi-level-3">
+            {node.children!.map((child) => (
+              <a
+                href={child.path}
+                class:list={["list-group-item list-group-item-action", { selected: child === current, path: child === current }]}
+              >
+                {child.title}
+              </a>
+            ))}
+          </div>
+        )}
+      </>
+    ))}
+  </div>
+</nav>

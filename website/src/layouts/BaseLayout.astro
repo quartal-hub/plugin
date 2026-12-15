@@ -1,24 +1,20 @@
 ---
-// The site skin (Bootstrap + the Quartal visual guidelines), compiled by Vite with the site.
-import "../styles/quartal.scss";
+// The site skin (Bootstrap + the Quartal visual guidelines) loads from the CDN; site.css adds the
+// site's own layout on top of it.
 import "../styles/site.css";
-import DocsNav from "../components/DocsNav.astro";
+import { SKIN_URL } from "../lib/skin.ts";
+import SiteSidebar from "../components/SiteSidebar.vue";
+import SiteSidebarStatic from "../components/SiteSidebarStatic.astro";
+import { siteSitemap } from "../lib/sitemap.ts";
 
 interface Props {
   title: string;
   description?: string;
-  /** Collection id of the doc page being shown (highlighted in the drawer). */
-  currentId?: string;
 }
-const { title, description = "Quartal Plugins — packaged business functionality for AI agents.", currentId } = Astro.props;
+const { title, description = "Quartal Plugins — packaged business functionality for AI agents." } = Astro.props;
 
 const { pathname } = Astro.url;
-const menu = [
-  { href: "/docs/getting-started/", label: "Getting Started" },
-  { href: "/docs/", label: "Documentation" },
-];
-/** Getting Started wins over Documentation for its own page. */
-const activeHref = menu.find((item) => pathname === item.href)?.href ?? (pathname.startsWith("/docs/") ? "/docs/" : undefined);
+const sitemap = await siteSitemap();
 const year = new Date().getFullYear();
 const standards = [
   { href: "https://modelcontextprotocol.io/", label: "MCP" },
@@ -34,39 +30,44 @@ const standards = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="stylesheet" href={SKIN_URL} />
     <link rel="icon" href="https://cdn.quartal.com/img/logo/quartal-logo-q-32px.png" sizes="32x32" type="image/png" />
   </head>
-  <body class="d-flex flex-column min-vh-100">
-    <!-- One-line navbar: logo left, menu centred, the call to action right. Below md the toggler
-         opens the documentation tree as a drawer (the site is the documentation); from md up the
-         docs pages show the same tree as a sidebar and the top bar links to it. -->
-    <nav class="navbar navbar-expand-md site-navbar">
-      <div class="container">
-        <a class="navbar-brand site-brand" href="/" aria-label="Quartal Plugins home">
-          <span class="site-logo" aria-hidden="true"></span>
-          <span>Quartal <b>Plugins</b></span>
-        </a>
-        <ul class="navbar-nav flex-row mx-auto d-none d-md-flex">
-          {menu.map((item) => (
-            <li class="nav-item">
-              <a
-                class:list={["nav-link", { active: item.href === activeHref }]}
-                href={item.href}
-                aria-current={item.href === activeHref ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div class="d-flex align-items-center gap-2">
-          <a
-            class="btn btn-outline-emphasis btn-sm d-none d-md-inline-flex align-items-center"
-            href="https://github.com/quartal-hub/plugin"
-            target="_blank"
-            rel="noopener"
-          >
-            <span class="bi bi-github me-2"></span>GitHub
+  <body>
+    <div class="site-shell">
+      <!-- The navigation is a sidebar with the logo on top: a sticky column from md up, a drawer
+           opened from the slim top bar below md. -->
+      <aside id="site-nav" class="site-sidebar offcanvas-md offcanvas-start" tabindex="-1" aria-label="Site">
+        <div class="offcanvas-header site-sidebar-header">
+          <a class="site-brand" href="/" aria-label="Quartal Plugins home">
+            <span class="site-logo" aria-hidden="true"></span>
+            <span>Quartal <b>Plugins</b></span>
+          </a>
+          <button type="button" class="btn-close d-md-none" data-qp-toggle="site-nav" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body site-sidebar-body">
+          <SiteSidebar nodes={sitemap} currentPath={pathname} client:only="vue">
+            <SiteSidebarStatic slot="fallback" nodes={sitemap} currentPath={pathname} />
+          </SiteSidebar>
+          <div class="site-sidebar-footer">
+            <a
+              class="btn btn-outline-emphasis btn-sm d-inline-flex align-items-center"
+              href="https://github.com/quartal-hub/plugin"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="bi bi-github me-2"></span>GitHub
+            </a>
+          </div>
+        </div>
+      </aside>
+      <div class="offcanvas-backdrop fade d-md-none" data-qp-backdrop="site-nav" data-qp-toggle="site-nav" hidden></div>
+
+      <div class="site-main">
+        <header class="site-topbar d-md-none">
+          <a class="site-brand" href="/" aria-label="Quartal Plugins home">
+            <span class="site-logo" aria-hidden="true"></span>
+            <span>Quartal <b>Plugins</b></span>
           </a>
           <button
             class="navbar-toggler"
@@ -74,58 +75,42 @@ const standards = [
             data-qp-toggle="site-nav"
             aria-controls="site-nav"
             aria-expanded="false"
-            aria-label="Toggle documentation"
+            aria-label="Toggle navigation"
           >
             <span class="navbar-toggler-icon"></span>
           </button>
-        </div>
-      </div>
-    </nav>
-    <div id="site-nav" class="offcanvas offcanvas-start" tabindex="-1" aria-labelledby="site-nav-title">
-      <div class="offcanvas-header">
-        <span class="h5 mb-0" id="site-nav-title">Quartal <b>Plugins</b></span>
-        <button type="button" class="btn-close" data-qp-toggle="site-nav" aria-label="Close"></button>
-      </div>
-      <div class="offcanvas-body">
-        <nav class="side-navi" aria-label="Site">
-          <div class="list-group list-group-flush q-navi-level-2">
-            <a class:list={["list-group-item list-group-item-action", { selected: pathname === "/" }]} href="/">Home</a>
-            <a class="list-group-item list-group-item-action" href="https://github.com/quartal-hub/plugin" target="_blank" rel="noopener">GitHub</a>
+        </header>
+
+        <main class="flex-grow-1">
+          <slot />
+        </main>
+
+        <footer class="site-footer border-top bg-body-tertiary mt-5">
+          <div class="container py-5">
+            <div class="row gy-4">
+              <div class="col-lg-5">
+                <p class="h5 mb-2">Quartal <b>Plugins</b></p>
+                <p class="small text-body-secondary mb-0">Open source, MIT licensed.</p>
+              </div>
+              <nav class="col-lg-7" aria-label="Footer">
+                <ul class="list-unstyled mb-0 d-flex flex-wrap gap-3 justify-content-lg-end">
+                  <li><a class="link-body-emphasis text-decoration-none" href="/docs/getting-started/">Getting Started</a></li>
+                  <li><a class="link-body-emphasis text-decoration-none" href="/docs/">Documentation</a></li>
+                  <li><a class="link-body-emphasis text-decoration-none" href="https://github.com/quartal-hub/plugin" target="_blank" rel="noopener">GitHub</a></li>
+                  <li><a class="link-body-emphasis text-decoration-none" href="https://www.quartal.com" target="_blank" rel="noopener">Quartal</a></li>
+                </ul>
+                <ul class="list-unstyled small mt-3 mb-0 d-flex flex-wrap gap-3 justify-content-lg-end">
+                  {standards.map((s) => (
+                    <li><a class="link-secondary text-decoration-none" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+            <p class="small text-body-secondary mt-4 mb-0">© {year} Quartal Accounting Software Oy</p>
           </div>
-        </nav>
-        <DocsNav currentId={currentId} class="mt-4" />
+        </footer>
       </div>
     </div>
-    <div class="offcanvas-backdrop fade" data-qp-backdrop="site-nav" data-qp-toggle="site-nav" hidden></div>
-
-    <main class="flex-grow-1">
-      <slot />
-    </main>
-
-    <footer class="site-footer border-top bg-body-tertiary mt-5">
-      <div class="container py-5">
-        <div class="row gy-4">
-          <div class="col-md-5">
-            <p class="h5 mb-2">Quartal <b>Plugins</b></p>
-            <p class="small text-body-secondary mb-0">Open source, MIT licensed.</p>
-          </div>
-          <nav class="col-md-7" aria-label="Footer">
-            <ul class="list-unstyled mb-0 d-flex flex-wrap gap-3 justify-content-md-end">
-              <li><a class="link-body-emphasis text-decoration-none" href="/docs/getting-started/">Getting Started</a></li>
-              <li><a class="link-body-emphasis text-decoration-none" href="/docs/">Documentation</a></li>
-              <li><a class="link-body-emphasis text-decoration-none" href="https://github.com/quartal-hub/plugin" target="_blank" rel="noopener">GitHub</a></li>
-              <li><a class="link-body-emphasis text-decoration-none" href="https://www.quartal.com" target="_blank" rel="noopener">Quartal</a></li>
-            </ul>
-            <ul class="list-unstyled small mt-3 mb-0 d-flex flex-wrap gap-3 justify-content-md-end">
-              {standards.map((s) => (
-                <li><a class="link-secondary text-decoration-none" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-        <p class="small text-body-secondary mt-4 mb-0">© {year} Quartal Accounting Software Oy</p>
-      </div>
-    </footer>
     <script type="module" src="https://code.quartal.com/qrtl-editor.js"></script>
     <script>
       import { initNavToggles } from "../lib/navToggle.ts";

@@ -21,7 +21,7 @@ never need the last one.
 
 ## 1. Identity: title, description, logo and README
 
-The About page and the top bar show what `qrtl.config.ts` says about the plugin (see
+The About page and the sidebar show what `qrtl.config.ts` says about the plugin (see
 [Configuration](/docs/reference/configuration) for every option):
 
 ```ts
@@ -40,10 +40,10 @@ export default defineQrtlConfig({
 
 | Option | Shown as |
 |---|---|
-| `title` | The heading of the About page and the brand text of the top bar. Falls back to `package.json#name`. |
+| `title` | The heading of the About page and the brand text at the top of the sidebar. Falls back to `package.json#name`. |
 | `description` | The lead paragraph of the About page. Also the MCP server description, so write it for the agent as much as for the reader. |
 | `style.logo` | The picture next to the heading on the About page. At least 300 px wide; defaults to the Quartal logo. |
-| `style.icons` | The first icon is the top-bar icon; all of them are advertised to MCP clients. Icon bytes are served from `/icons/{index}` on your host, so a client never needs to reach your CDN. |
+| `style.icons` | The first icon is the brand icon at the top of the sidebar; all of them are advertised to MCP clients. Icon bytes are served from `/icons/{index}` on your host, so a client never needs to reach your CDN. |
 
 **README.md** in the plugin root is the body of the About page. It is first-party content, so its
 HTML (layout `<div>`s, images under `public/`) is rendered rather than escaped. Write it for the
@@ -66,7 +66,7 @@ export default defineQrtlConfig({
 
 The server injects the skin as the first stylesheet of the docs page
 (`<link id="plugin-docs-web-skin">`), so it loads before the app mounts and nothing flashes. The
-default is `https://cdn.quartal.com/skins/default.css`.
+default is `https://hub-cdn.test.quartal.net/skins/quartal.css`.
 
 ### What a skin must contain
 
@@ -110,16 +110,17 @@ follows the rest of the skin:
   text-transform: uppercase;
 }
 .q-plugin-left-navi .list-group-item.active {
-  border-left: 4px solid var(--bs-primary);
+  color: var(--bs-primary);
 }
 ```
 
 | Root class | Component |
 |---|---|
-| `q-plugin-about` | The About page: logo, title, summary cards, README |
-| `q-plugin-summary` | The summary cards of the About page |
-| `q-plugin-left-navi` | The left navigation |
-| `q-plugin-login`, `q-plugin-login-error` | The login button and its error alert in the top bar |
+| `q-plugin-about` | The About page: logo, title, summary figures, README |
+| `q-plugin-about__summary` | The summary figures of the About page (counts of tools, skills, widgets…) |
+| `q-plugin-brand` | The plugin icon and title at the top of the sidebar (and of the top bar on small screens) |
+| `q-plugin-left-navi` | The sidebar navigation |
+| `q-plugin-login`, `q-plugin-login-error` | The login button at the foot of the sidebar, and its error alert above the page |
 | `q-plugin-tools-index` | The Tools index (every tool with its REST route and MCP name) |
 | `q-plugin-tool-group` | One class of tools |
 | `q-plugin-tool-detail`, `q-plugin-type-doc` | One tool, and the types it uses |

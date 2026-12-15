@@ -9,7 +9,7 @@ We may later use these component as part of Quartal Hub product at which point, 
 
 ## Styling
 
-Components use **Bootstrap** classes and Quartal CDN skins. Storybook loads `https://cdn.quartal.com/skins/default.css` automatically.
+Components use **Bootstrap** classes and Quartal CDN skins. Storybook loads `https://hub-cdn.test.quartal.net/skins/quartal.css` automatically.
 
 In consuming apps:
 

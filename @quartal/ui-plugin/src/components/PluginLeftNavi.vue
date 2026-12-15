@@ -92,7 +92,7 @@ function toggleGroup(className: string) {
 
 <template>
   <nav class="q-plugin-left-navi">
-    <div class="list-group">
+    <div class="list-group list-group-flush">
       <RouterLink
         to="/"
         class="list-group-item list-group-item-action text-truncate"
@@ -110,14 +110,14 @@ function toggleGroup(className: string) {
           @click="openTools()"
         >
           <span>Tools
-            <span v-if="plugin.tools?.length" class="badge bg-primary rounded-pill ms-1">{{ plugin.tools.length }}</span>
+            <span v-if="plugin.tools?.length" class="q-plugin-left-navi__count">{{ plugin.tools.length }}</span>
           </span>
           <i class="bi" :class="isSectionOpen('tools') ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
         </button>
-        <div v-show="isSectionOpen('tools') && plugin.toolGroups.length" class="list-group list-group-flush border-start ms-2">
+        <div v-show="isSectionOpen('tools') && plugin.toolGroups.length" class="list-group list-group-flush q-plugin-left-navi__children">
           <template v-for="group in plugin.toolGroups" :key="group.className">
             <div
-              class="list-group-item list-group-item-action py-1 ps-3 pe-2 d-flex justify-content-between align-items-center"
+              class="list-group-item list-group-item-action q-plugin-left-navi__group d-flex justify-content-between align-items-center"
               :class="{ active: route.params.className === group.className && !route.params.methodName }"
             >
               <RouterLink
@@ -125,7 +125,7 @@ function toggleGroup(className: string) {
                 class="text-truncate fw-semibold text-reset text-decoration-none"
               >
                 {{ group.className }}
-                <span class="badge bg-secondary rounded-pill ms-1">{{ group.tools.length }}</span>
+                <span class="q-plugin-left-navi__count">{{ group.tools.length }}</span>
               </RouterLink>
               <button
                 type="button"
@@ -142,7 +142,7 @@ function toggleGroup(className: string) {
                 v-for="tool in group.tools"
                 :key="`${group.className}.${tool.name}`"
                 :to="{ name: 'tool', params: { className: group.className, methodName: tool.name } }"
-                class="list-group-item list-group-item-action py-0 ps-4 text-truncate"
+                class="list-group-item list-group-item-action q-plugin-left-navi__leaf text-truncate"
                 :class="{ active: route.params.className === group.className && route.params.methodName === tool.name }"
               >
                 {{ tool.summary || tool.name }}
@@ -161,16 +161,16 @@ function toggleGroup(className: string) {
           @click="toggleSection('skills')"
         >
           <span>Skills
-            <span v-if="plugin.skills.length" class="badge bg-primary rounded-pill ms-1">{{ plugin.skills.length }}</span>
+            <span v-if="plugin.skills.length" class="q-plugin-left-navi__count">{{ plugin.skills.length }}</span>
           </span>
           <i class="bi" :class="isSectionOpen('skills') ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
         </button>
-        <div v-show="isSectionOpen('skills') && plugin.skills.length" class="list-group list-group-flush border-start ms-2">
+        <div v-show="isSectionOpen('skills') && plugin.skills.length" class="list-group list-group-flush q-plugin-left-navi__children">
           <RouterLink
             v-for="skill in plugin.skills"
             :key="skill.name"
             :to="{ name: 'skill', params: { name: skill.name } }"
-            class="list-group-item list-group-item-action py-0 ps-3 text-truncate"
+            class="list-group-item list-group-item-action text-truncate"
             :class="{ active: route.params.name === skill.name }"
           >
             {{ skill.name }}
@@ -187,16 +187,16 @@ function toggleGroup(className: string) {
           @click="toggleSection('widgets')"
         >
           <span>Widgets
-            <span v-if="plugin.widgets.length" class="badge bg-primary rounded-pill ms-1">{{ plugin.widgets.length }}</span>
+            <span v-if="plugin.widgets.length" class="q-plugin-left-navi__count">{{ plugin.widgets.length }}</span>
           </span>
           <i class="bi" :class="isSectionOpen('widgets') ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
         </button>
-        <div v-show="isSectionOpen('widgets') && plugin.widgets.length" class="list-group list-group-flush border-start ms-2">
+        <div v-show="isSectionOpen('widgets') && plugin.widgets.length" class="list-group list-group-flush q-plugin-left-navi__children">
           <RouterLink
             v-for="widget in plugin.widgets"
             :key="widget.toolId"
             :to="{ name: 'widgets', query: { tool: widget.toolId } }"
-            class="list-group-item list-group-item-action py-0 ps-3 text-truncate"
+            class="list-group-item list-group-item-action text-truncate"
           >
             {{ widget.title }}
           </RouterLink>
@@ -212,16 +212,16 @@ function toggleGroup(className: string) {
           @click="toggleSection('agents')"
         >
           <span>Agents
-            <span v-if="plugin.agents?.length" class="badge bg-primary rounded-pill ms-1">{{ plugin.agents.length }}</span>
+            <span v-if="plugin.agents?.length" class="q-plugin-left-navi__count">{{ plugin.agents.length }}</span>
           </span>
           <i class="bi" :class="isSectionOpen('agents') ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
         </button>
-        <div v-show="isSectionOpen('agents') && plugin.agents?.length" class="list-group list-group-flush border-start ms-2">
+        <div v-show="isSectionOpen('agents') && plugin.agents?.length" class="list-group list-group-flush q-plugin-left-navi__children">
           <RouterLink
             v-for="agent in plugin.agents ?? []"
             :key="agent.name"
             :to="{ name: 'agent', params: { agentName: agent.name } }"
-            class="list-group-item list-group-item-action py-0 ps-3 text-truncate"
+            class="list-group-item list-group-item-action text-truncate"
             :class="{ active: route.params.agentName === agent.name }"
           >
             {{ agent.name }}
@@ -238,16 +238,16 @@ function toggleGroup(className: string) {
           @click="toggleSection('prompts')"
         >
           <span>Prompts
-            <span v-if="plugin.prompts.length" class="badge bg-primary rounded-pill ms-1">{{ plugin.prompts.length }}</span>
+            <span v-if="plugin.prompts.length" class="q-plugin-left-navi__count">{{ plugin.prompts.length }}</span>
           </span>
           <i class="bi" :class="isSectionOpen('prompts') ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
         </button>
-        <div v-show="isSectionOpen('prompts') && plugin.prompts.length" class="list-group list-group-flush border-start ms-2">
+        <div v-show="isSectionOpen('prompts') && plugin.prompts.length" class="list-group list-group-flush q-plugin-left-navi__children">
           <RouterLink
             v-for="prompt in plugin.prompts"
             :key="prompt.name"
             :to="{ name: 'prompt', params: { promptName: prompt.name } }"
-            class="list-group-item list-group-item-action py-0 ps-3 text-truncate"
+            class="list-group-item list-group-item-action text-truncate"
             :class="{ active: route.params.promptName === prompt.name }"
           >
             {{ prompt.summary || prompt.name }}
@@ -257,11 +257,11 @@ function toggleGroup(className: string) {
 
       <RouterLink
         to="/resources"
-        class="list-group-item list-group-item-action text-truncate d-flex justify-content-between align-items-start"
+        class="list-group-item list-group-item-action text-truncate d-flex justify-content-between align-items-center"
         :class="{ disabled: !countEnabled(plugin.resources.length), active: route.path === '/resources' }"
       >
         Resources
-        <span v-if="plugin.resources.length" class="badge bg-primary rounded-pill">{{ plugin.resources.length }}</span>
+        <span v-if="plugin.resources.length" class="q-plugin-left-navi__count">{{ plugin.resources.length }}</span>
       </RouterLink>
 
       <div class="list-group-item p-0 border-0">
@@ -274,24 +274,24 @@ function toggleGroup(className: string) {
           <span>Rest API</span>
           <i class="bi" :class="isSectionOpen('api') ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
         </button>
-        <div v-show="isSectionOpen('api')" class="list-group list-group-flush border-start ms-2">
+        <div v-show="isSectionOpen('api')" class="list-group list-group-flush q-plugin-left-navi__children">
           <RouterLink
             to="/api"
-            class="list-group-item list-group-item-action py-0 ps-3 text-truncate"
+            class="list-group-item list-group-item-action text-truncate"
             :class="{ active: route.path === '/api' }"
           >
             Overview
           </RouterLink>
           <RouterLink
             to="/api/swagger"
-            class="list-group-item list-group-item-action py-0 ps-3 text-truncate"
+            class="list-group-item list-group-item-action text-truncate"
             :class="{ active: route.path === '/api/swagger' }"
           >
             Swagger UI
           </RouterLink>
           <RouterLink
             to="/api/redoc"
-            class="list-group-item list-group-item-action py-0 ps-3 text-truncate"
+            class="list-group-item list-group-item-action text-truncate"
             :class="{ active: route.path === '/api/redoc' }"
           >
             ReDoc
@@ -301,11 +301,11 @@ function toggleGroup(className: string) {
 
       <RouterLink
         to="/mcp"
-        class="list-group-item list-group-item-action text-truncate d-flex justify-content-between align-items-start"
+        class="list-group-item list-group-item-action text-truncate d-flex justify-content-between align-items-center"
         :class="{ active: route.path === '/mcp' }"
       >
         {{ (plugin.mcpServers?.length ?? 0) > 1 ? "MCP Servers" : "MCP Server" }}
-        <span v-if="(plugin.mcpServers?.length ?? 0) > 1" class="badge bg-primary rounded-pill">
+        <span v-if="(plugin.mcpServers?.length ?? 0) > 1" class="q-plugin-left-navi__count">
           {{ plugin.mcpServers.length }}
         </span>
       </RouterLink>

@@ -1,5 +1,5 @@
 /*
- * All site styles live here (imported by BaseLayout after the skin, src/styles/quartal.scss, so
+ * All site styles live here (imported by BaseLayout, which links the skin from the CDN first, so
  * Astro bundles them on every page). Only Bootstrap CSS variables, so the rules follow the skin
  * and the dark sections (data-bs-theme="dark"). Vue components must not carry <style> blocks:
  * components that are mounted from a client <script> (DocsLayout's markdown upgrade) would lose
@@ -9,18 +9,82 @@
 
 /* --- Site chrome (BaseLayout) --- */
 
-.site-navbar {
-  min-height: 68px;
-  background: var(--site-navbar-bg, var(--bs-body-bg));
-  border-bottom: 1px solid var(--site-navbar-border, transparent);
+:root {
+  --site-logo-image: url("../assets/quartal-q-logo-positive.svg");
+  --site-logo-width: 41.6px;
+  --site-logo-height: 41.6px;
+  --site-navbar-bg: var(--bs-body-bg);
+  --site-navbar-border: var(--bs-secondary-bg);
+}
+
+/* The shell: a sticky sidebar column (logo, navigation, GitHub) beside the page from md up; below
+   md a slim top bar with the logo and a toggler that opens the sidebar as a drawer. */
+.site-shell {
+  display: flex;
+  min-height: 100vh;
+}
+.site-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.site-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 0 1rem;
+  background: var(--site-navbar-bg);
+  border-bottom: 1px solid var(--site-navbar-border);
+}
+.site-sidebar {
+  --bs-offcanvas-width: 300px;
+  background: var(--site-navbar-bg);
+}
+.site-sidebar .site-sidebar-header {
+  padding: 1.25rem 1.5rem;
+}
+/* The offcanvas-md classes reset the body from md up; the sidebar keeps its own spacing. */
+.site-sidebar .site-sidebar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 0.5rem 1.5rem 1.5rem;
+}
+.site-sidebar-footer {
+  margin-top: auto;
+}
+@media (min-width: 768px) {
+  .site-sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 280px;
+    width: 280px;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--site-navbar-border);
+  }
+  .site-sidebar .offcanvas-header {
+    display: flex;
+  }
+}
+@media (min-width: 992px) {
+  .site-main .container {
+    padding-inline: 2.5rem;
+  }
 }
 .site-brand {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  color: var(--bs-emphasis-color);
   font-family: var(--bs-font-sans-serif);
   font-size: 1.25rem;
   font-weight: 400;
+  text-decoration: none;
 }
 .site-brand b {
   font-weight: 700;
@@ -141,23 +205,28 @@ qrtl-editor-url {
   }
 }
 
-/* --- Docs (DocsLayout, DocsNav) --- */
+/* --- Docs (DocsLayout) --- */
 
 .docs-layout {
-  padding-block: 2.5rem;
+  max-width: 60rem;
+  padding: 2.5rem 1rem;
+}
+@media (min-width: 992px) {
+  .docs-layout {
+    padding-inline: 3rem;
+  }
 }
 .site-path + .qp-doc > h1 {
   margin-top: 1rem;
 }
 
-/* The documentation tree: a ruled list per section on the page background, muted items, the
-   current page in ink and weight 600 with an arrow (the side navi of www.quartal.com). */
-.side-kicker {
-  margin-bottom: 0.75rem;
-  font-size: 0.9375rem;
-  font-weight: 700;
+/* --- Sidebar navigation (QLeftNavi from @quartal/ui-core, list-2-level) ---
+   Ruled, muted items on the page background; the open section's pages indented below it; the
+   current page in ink and weight 600 with an arrow. */
+.q-site-sidebar {
+  flex: none;
 }
-.side-navi .q-navi-level-2 {
+.q-site-sidebar .list-group {
   --bs-list-group-bg: transparent;
   --bs-list-group-border-color: var(--bs-border-color);
   --bs-list-group-item-padding-x: 0;
@@ -167,36 +236,32 @@ qrtl-editor-url {
   --bs-list-group-action-hover-bg: transparent;
   --bs-list-group-action-active-color: var(--bs-emphasis-color);
   --bs-list-group-action-active-bg: transparent;
-  border-top: 2px solid var(--bs-emphasis-color);
   font-size: 0.9375rem;
   font-weight: 500;
 }
-.side-navi .q-navi-level-2 + .side-kicker {
-  margin-top: 1.75rem;
+.q-site-sidebar > .list-group {
+  border-top: 2px solid var(--bs-emphasis-color);
 }
-.side-navi .list-group-item {
+.q-site-sidebar .list-group-item {
   text-decoration: none;
   transition: color 0.3s cubic-bezier(0, 0.7, 0.3, 1);
 }
-.side-navi .list-group-item.selected {
+.q-site-sidebar .list-group-item.path {
+  color: var(--bs-emphasis-color);
+  font-weight: 700;
+}
+.q-site-sidebar .q-navi-level-3 .list-group-item-action {
+  padding-left: 1rem;
+  font-weight: 500;
+}
+.q-site-sidebar .list-group-item.selected {
   color: var(--bs-emphasis-color);
   font-weight: 600;
 }
-.side-navi .list-group-item.selected::after {
+.q-site-sidebar .list-group-item.selected::after {
   content: "→";
   float: right;
   margin-left: 0.5rem;
-}
-
-/* Pin the sidebar below the top of the viewport and let a long section list scroll inside it
-   instead of running off screen. */
-@media (min-width: 768px) {
-  .qp-docs-nav {
-    position: sticky;
-    top: 1rem;
-    max-height: calc(100vh - 2rem);
-    overflow-y: auto;
-  }
 }
 
 /* Generated markdown: hairline tables, code blocks on the secondary surface. */

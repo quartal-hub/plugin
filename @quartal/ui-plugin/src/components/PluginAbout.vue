@@ -30,12 +30,12 @@ const generatorNpmUrl = computed(() => {
 
 // Resources come last: they are not in use yet, so they never lead the row.
 const summaryCards = computed(() => [
-  { label: "Tools", count: props.plugin.tools.length, to: "/tools", bg: "text-bg-primary" },
-  { label: "Skills", count: props.plugin.skills.length, to: "/skills", bg: "text-bg-secondary" },
-  { label: "Widgets", count: props.plugin.widgets.length, to: "/widgets", bg: "text-bg-danger" },
-  { label: "Agents", count: props.plugin.agents?.length ?? 0, to: "/agents", bg: "text-bg-info" },
-  { label: "Prompts", count: props.plugin.prompts.length, to: "/prompts", bg: "text-bg-dark" },
-  { label: "Resources", count: props.plugin.resources.length, to: "/resources", bg: "text-bg-success" },
+  { label: "Tools", count: props.plugin.tools.length, to: "/tools" },
+  { label: "Skills", count: props.plugin.skills.length, to: "/skills" },
+  { label: "Widgets", count: props.plugin.widgets.length, to: "/widgets" },
+  { label: "Agents", count: props.plugin.agents?.length ?? 0, to: "/agents" },
+  { label: "Prompts", count: props.plugin.prompts.length, to: "/prompts" },
+  { label: "Resources", count: props.plugin.resources.length, to: "/resources" },
 ].filter((card) => card.count > 0));
 </script>
 
@@ -78,18 +78,13 @@ const summaryCards = computed(() => [
       </div>
     </div>
     <div v-if="error" class="alert alert-warning">{{ error }}</div>
-    <div class="d-none d-md-flex flex-wrap">
-      <RouterLink
-        v-for="card in summaryCards"
-        :key="card.label"
-        :to="card.to"
-        class="card me-2 col-2 text-decoration-none"
-      >
-        <div class="card-body text-center" :class="card.bg">
-          <h5 class="card-title my-2 text-truncate">{{ card.label }}</h5>
-          <h1 class="card-title m-1 fw-bold">{{ card.count }}</h1>
-        </div>
-      </RouterLink>
+    <div class="q-plugin-about__summary row row-cols-3 row-cols-md-6 g-3 mb-4">
+      <div v-for="card in summaryCards" :key="card.label" class="col">
+        <RouterLink :to="card.to" class="q-plugin-about__figure">
+          <span class="q-plugin-about__figure-count">{{ card.count }}</span>
+          <span class="q-plugin-about__figure-label">{{ card.label }}</span>
+        </RouterLink>
+      </div>
     </div>
     <hr />
     <div>
