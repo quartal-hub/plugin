@@ -169,6 +169,15 @@ pre code {
   font-weight: 700;
   text-decoration: none;
 }
+/* A long plugin title wraps to a second line and is cut after it. */
+.q-plugin-brand__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
 .q-plugin-brand__icon {
   flex: none;
   width: 40px;

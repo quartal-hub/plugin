@@ -14,6 +14,6 @@ const iconUrl = computed(() => props.plugin?.style?.icons?.[0]?.src ?? "");
 <template>
   <router-link class="q-plugin-brand" to="/">
     <img v-if="iconUrl" :src="iconUrl" class="q-plugin-brand__icon" alt="" />
-    <span class="q-plugin-brand__title text-truncate">{{ plugin?.title ?? plugin?.name ?? "Unknown Plugin" }}</span>
+    <span class="q-plugin-brand__title">{{ plugin?.title ?? plugin?.name ?? "Unknown Plugin" }}</span>
   </router-link>
 </template>
