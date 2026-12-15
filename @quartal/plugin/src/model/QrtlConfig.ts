@@ -83,6 +83,12 @@ export interface QrtlConfig {
   repository?: string | { type?: string; url: string; directory?: string };
   /** Search keywords (defaults to `package.json#keywords`). */
   keywords?: string[];
+  /**
+   * What the plugin is for in Quartal Hub, e.g. `chatbot`, `skin` or `integration` (the Hub's
+   * `PluginType`, `@quartal/hub-plugin`). Unset: a plain plugin. It decides how the Hub creates,
+   * lists and designs the plugin; the plugin runtime does not read it.
+   */
+  type?: string;
   /** Visual elements for documentation and plugin listings. */
   style?: {
     /** Front-page/documentation logo URL (≥300px wide). Defaults to the Quartal logo. */
