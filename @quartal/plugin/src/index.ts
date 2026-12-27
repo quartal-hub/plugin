@@ -106,6 +106,8 @@ export { ExperimentalHubContext } from "./hub/ExperimentalHubContext.ts";
 export { EXPERIMENTAL_HUB_SERVICE_URLS, isExperimentalHubEnabled } from "./hub/experimentalHubServices.ts";
 export { HubApiError } from "./hub/HubApiError.ts";
 export { HubCompanies } from "./hub/HubCompanies.ts";
+export { HubDocs } from "./hub/HubDocs.ts";
+export type { HubDocsSaveOptions } from "./hub/HubDocs.ts";
 export { HubFiles } from "./hub/HubFiles.ts";
 export type { HubFilesOwnerOption, HubFileWriteOptions } from "./hub/HubFiles.ts";
 export { HubFsSource } from "./hub/HubFsSource.ts";
@@ -115,6 +117,8 @@ export type {
   HubCompanyDetails,
   HubCustomer,
   HubCustomerList,
+  HubDocument,
+  HubDocumentPreview,
   HubDrive,
   HubFileAuthor,
   HubFileChange,
@@ -127,7 +131,10 @@ export type {
   HubFileTransfer,
   HubFileVersion,
   HubFileWriteResult,
+  HubSavedDocument,
   HubSelectedCompany,
+  HubSkin,
+  HubWorkbookSheet,
 } from "./model/index.ts";
 
 // Runtime request serving (Hono API app + MCP)

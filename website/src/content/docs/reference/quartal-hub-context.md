@@ -1,6 +1,6 @@
 ---
 title: "Quartal Hub context (experimental)"
-description: "Call the Quartal Hub services — the user's companies and files — from a tool, as the signed-in user, and read the plugin's settings."
+description: "Call the Quartal Hub services — the user's companies, files and documents — from a tool, as the signed-in user, and read the plugin's settings."
 section: reference
 order: 4
 ---
@@ -22,6 +22,7 @@ signed-in user:
 | Settings | The plugin's settings and secrets, set by the Advisory in the Hub: `getHubConfig()` of `@quartal/hub-plugin` (below) |
 | `files` | A company's drives, folders and files: reading, writing, versions, search and the change feed |
 | `fsSource()` | The same files as a `QFsSource` of `@quartal/core` |
+| `docs` | Documents with the company's own look: HTML previews, PDFs and Excel workbooks, and the company's current skin |
 
 The services accept the user's Quartal Hub access token as it is: the context forwards the token
 of the tool call, so there is nothing to configure. In any other auth mode the context is not
@@ -253,6 +254,45 @@ The source has no `watch` (read the change feed with `listChanges` instead) and 
 on the server, inside a tool: a widget's iframe carries no user token, so a widget does not call
 Quartal Files directly — it calls the plugin's tools.
 
+## Documents and the company's skin
+
+Quartal Docs makes documents with the look of the company: its logo, primary color and font, from
+the skin the company (or the Advisory that serves it) has chosen in Quartal Hub. A plugin writes
+the content as markdown or HTML and needs no PDF or Excel library of its own.
+
+| Method | Does |
+| --- | --- |
+| `createPdf(document, { target? })` | Makes a PDF and saves it in the company's files under a free name |
+| `renderPdf(document)` | Makes a PDF and returns its bytes |
+| `preview(document)` | The document as one HTML page for a widget, not split into pages |
+| `createWorkbook(sheets, { target?, company? })` | Writes an Excel workbook and saves it |
+| `getSkin(company?)` | The company's current skin: `cssUrl`, `logo` (a `data:` URL), `primary`, `font` |
+
+```ts
+const hub = getExperimentalHubContext(ctx);
+const { ref, warnings } = await hub.docs.createPdf({
+  markdown: "# Monthly report\n\n![Sales](qrtl://~/data/images/sales.png)",
+  subtitle: "November 2026",
+});
+```
+
+A document is given as `markdown`, `html` or `source` (a file in Quartal Files). In all of them:
+
+- a ` ```vega-lite ` block becomes a chart and a ` ```mermaid ` block a diagram;
+- pictures and `.excalidraw` drawings in Quartal Files are linked by their reference
+  (`![](qrtl://~/data/a.png)`), or relative to the `source`. Pictures on the web are left out;
+- what is left out is listed in `warnings`.
+
+The layout `report` (default) has a header and a footer with the logo, the title, the company and
+page numbers; `plain` has the content only. The company is `company` in the document, else the
+selected company, else the one the user's token is for.
+
+Show a preview in a frame that runs no scripts: `<iframe sandbox srcdoc="…">`. An agent can also use
+Quartal Docs directly, as a plugin with widgets for the preview and the PDF.
+
+For pages and files a plugin makes itself, use the skin: link `cssUrl` from the page, or set the
+`primary` color and the `logo` yourself. Every field may be missing, so keep a default.
+
 ## Errors
 
 A service that refuses a call throws a `HubApiError` with the HTTP `status` (for example 403 when
@@ -269,3 +309,5 @@ in to. The URLs are exported as `EXPERIMENTAL_HUB_SERVICE_URLS`:
 | --- | --- |
 | Quartal IAM API (companies, secrets) | `https://iam-api.test.qrtl.com` |
 | Quartal Files | `https://files-plugin.quartal.site` |
+| Quartal Docs | `https://hub-docs.test.qrtl.com` |
+| Quartal Hub API (the company's skin) | `https://hub-api.test.qrtl.com` |

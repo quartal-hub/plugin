@@ -4,12 +4,13 @@ import type { QuartalPluginContext } from "../model/index.ts";
 import { EXPERIMENTAL_HUB_SERVICE_URLS, isExperimentalHubEnabled } from "./experimentalHubServices.ts";
 import { HubApiClient } from "./HubApiClient.ts";
 import { HubCompanies } from "./HubCompanies.ts";
+import { HubDocs } from "./HubDocs.ts";
 import { HubFiles } from "./HubFiles.ts";
 import { HubFsSource } from "./HubFsSource.ts";
 
 /**
- * The Quartal Hub services, called as the current user: their companies and the
- * companies' files. Get one per tool call with `getExperimentalHubContext(ctx)`.
+ * The Quartal Hub services, called as the current user: their companies, the
+ * companies' files, and documents with a company's own look. Get one per tool call with `getExperimentalHubContext(ctx)`.
  *
  * Available only in a plugin with `auth: "quartal-hub"`: the services accept the user's Quartal
  * Hub access token, which the context forwards as it is.
@@ -32,6 +33,8 @@ export class ExperimentalHubContext {
   readonly companies: HubCompanies;
   /** The files of a company — reading, writing, search and the change feed: by default the selected company. */
   readonly files: HubFiles;
+  /** Documents with a company's own look — previews, PDFs, Excel workbooks — and its current skin. */
+  readonly docs: HubDocs;
 
   /**
    * @param ctx The tool's context: an authenticated user with an access token.
@@ -47,6 +50,11 @@ export class ExperimentalHubContext {
     const iam = new HubApiClient(EXPERIMENTAL_HUB_SERVICE_URLS.iam, ctx.token);
     this.companies = new HubCompanies(iam, ctx.uid);
     this.files = new HubFiles(new HubApiClient(EXPERIMENTAL_HUB_SERVICE_URLS.files, ctx.token), this.companies);
+    this.docs = new HubDocs(
+      new HubApiClient(EXPERIMENTAL_HUB_SERVICE_URLS.docs, ctx.token),
+      new HubApiClient(EXPERIMENTAL_HUB_SERVICE_URLS.hub, ctx.token),
+      this.companies,
+    );
   }
 
   /**

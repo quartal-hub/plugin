@@ -266,3 +266,48 @@ describe("fsSource (QFsSource)", () => {
     expect(err).toMatchObject({ code: "EUNKNOWN" });
   });
 });
+
+describe("HubDocs", () => {
+  it("makes documents with Quartal Docs for the company the token is for", async () => {
+    respond = () => json({ path: "/data/documents/report.pdf", ref: "qrtl://~/data/documents/report.pdf?version=v1", size: 3, warnings: [] });
+    const saved = await getExperimentalHubContext(ctx).docs.createPdf({ markdown: "# Report" }, { target: "/data/report.pdf" });
+    expect(saved.ref).toBe("qrtl://~/data/documents/report.pdf?version=v1");
+    expect(calls).toHaveLength(1);
+    expect(calls[0].method).toBe("POST");
+    expect(calls[0].url.href).toBe(`${EXPERIMENTAL_HUB_SERVICE_URLS.docs}/api/documents/pdf`);
+    expect(calls[0].body).toEqual({ markdown: "# Report", target: "/data/report.pdf" });
+    expect(calls[0].headers.Authorization).toBe("Bearer tok-1");
+  });
+
+  it("uses the selected company, unless the call names one", async () => {
+    respond = (call) =>
+      call.url.origin === EXPERIMENTAL_HUB_SERVICE_URLS.iam
+        ? json({ company: { companyId: "c1", name: "Acme" }, role: "member", capabilities: {} })
+        : json({ html: "<!DOCTYPE html>", warnings: [] });
+    const hub = getExperimentalHubContext(ctx);
+    await hub.companies.setSelected("c1");
+    calls = [];
+    await hub.docs.preview({ html: "<p>Hi</p>" });
+    await hub.docs.createWorkbook([{ name: "A", rows: [[1]] }], { company: "c2" });
+    expect(calls[0].url.pathname).toBe("/api/documents/build-preview");
+    expect(calls[0].body).toEqual({ html: "<p>Hi</p>", company: "c1" });
+    expect(calls[1].url.pathname).toBe("/api/workbooks");
+    expect(calls[1].body).toEqual({ sheets: [{ name: "A", rows: [[1]] }], company: "c2" });
+  });
+
+  it("returns a PDF's bytes without saving it", async () => {
+    respond = () => json({ base64: btoa("%PDF"), mimeType: "application/pdf" });
+    const bytes = await getExperimentalHubContext(ctx).docs.renderPdf({ markdown: "x" });
+    expect(new TextDecoder().decode(bytes)).toBe("%PDF");
+    expect(calls[0].url.pathname).toBe("/api/documents/render-pdf");
+  });
+
+  it("gets a company's current skin from the Hub API", async () => {
+    respond = () => json({ organization: "a1", cssUrl: "https://example.test/skin.css", primary: "#123456" });
+    const hub = getExperimentalHubContext(ctx);
+    expect((await hub.docs.getSkin("c1")).primary).toBe("#123456");
+    await hub.docs.getSkin();
+    expect(calls[0].url.href).toBe(`${EXPERIMENTAL_HUB_SERVICE_URLS.hub}/api/skins/current?organization=c1`);
+    expect(calls[1].url.search).toBe("");
+  });
+});

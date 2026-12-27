@@ -1,6 +1,7 @@
 /**
  * `@quartal/plugin/hub` — EXPERIMENTAL access to the Quartal Hub services from a tool: the
- * user's companies and the companies' files, called as the signed-in user.
+ * user's companies, the companies' files, and documents with a company's own look, called as
+ * the signed-in user.
  * Available only in a plugin with `auth: "quartal-hub"`.
  * @experimental A prototype; the services, their URLs and this API will change.
  * @module
@@ -10,6 +11,8 @@ export { ExperimentalHubContext } from "./ExperimentalHubContext.ts";
 export { EXPERIMENTAL_HUB_SERVICE_URLS, isExperimentalHubEnabled } from "./experimentalHubServices.ts";
 export { HubApiError } from "./HubApiError.ts";
 export { HubCompanies } from "./HubCompanies.ts";
+export { HubDocs } from "./HubDocs.ts";
+export type { HubDocsSaveOptions } from "./HubDocs.ts";
 export { HubFiles } from "./HubFiles.ts";
 export {
   formatHubFileRef,
@@ -27,6 +30,8 @@ export type {
   HubCompanyDetails,
   HubCustomer,
   HubCustomerList,
+  HubDocument,
+  HubDocumentPreview,
   HubDrive,
   HubFileAuthor,
   HubFileChange,
@@ -39,5 +44,8 @@ export type {
   HubFileTransfer,
   HubFileVersion,
   HubFileWriteResult,
+  HubSavedDocument,
   HubSelectedCompany,
+  HubSkin,
+  HubWorkbookSheet,
 } from "../model/index.ts";
