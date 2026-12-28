@@ -1,5 +1,5 @@
 import { computed, ref } from "vue";
-import { pluginClient } from "./pluginClient.ts";
+import { pluginClient, servicePath } from "./pluginClient.ts";
 
 /**
  * Login state for the docs site. The server's `/oauth/login` + `/oauth/callback` routes run the
@@ -8,9 +8,10 @@ import { pluginClient } from "./pluginClient.ts";
  * `sessionStorage` and is injected into Swagger UI requests.
  */
 
-const STORAGE_KEY = "qrtl_docs_token";
+/** Per service: plugins served under different paths of one host keep their own token. */
+const STORAGE_KEY = `qrtl_docs_token${servicePath}`;
 /** Set on logout so the next login sends `prompt=login`, letting the user switch IAM accounts. */
-const FORCE_LOGIN_KEY = "qrtl_docs_force_login";
+const FORCE_LOGIN_KEY = `qrtl_docs_force_login${servicePath}`;
 
 interface StoredToken {
   accessToken: string;

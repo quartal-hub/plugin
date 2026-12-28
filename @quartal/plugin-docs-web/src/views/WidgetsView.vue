@@ -11,7 +11,7 @@ import WidgetEmbedPanel from "../components/WidgetEmbedPanel.vue";
 const props = defineProps<{ plugin: PluginInfo | null }>();
 
 const auth = useDocsAuth();
-const pluginUrl = new URL(pluginClient.url("/"), window.location.origin).origin;
+const pluginUrl = new URL(pluginClient.url("/"), window.location.origin).href.replace(/\/$/, "");
 const widgetsScriptUrl = `${pluginUrl}/widgets.js`;
 
 const listedTools = ref<Tool[]>([]);

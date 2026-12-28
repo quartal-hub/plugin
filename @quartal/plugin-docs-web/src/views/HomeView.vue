@@ -13,7 +13,7 @@ const mcpUrl = ref("");
 const error = ref("");
 
 onMounted(async () => {
-  mcpUrl.value = new URL("/mcp", window.location.origin).toString();
+  mcpUrl.value = new URL(pluginClient.url("/mcp"), window.location.origin).toString();
   try {
     const plugin = await pluginClient.getPlugin();
     if (plugin.hasReadme) {
