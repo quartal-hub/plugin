@@ -9,6 +9,10 @@ export const EXPERIMENTAL_HUB_SERVICE_URLS = {
   iam: "https://iam-api.test.qrtl.com",
   /** Quartal Files: a company's drives, folders and files. */
   files: "https://files-plugin.quartal.site",
+  /** Quartal Docs: previews, PDFs and Excel workbooks with a company's own look. */
+  docs: "https://hub-docs.test.qrtl.com",
+  /** Quartal Hub API: the current skin of a company. */
+  hub: "https://hub-api.test.qrtl.com",
 } as const;
 
 /** Process-wide switch, kept on `globalThis` so it holds even when the package is loaded twice (dev SSR). */

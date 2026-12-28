@@ -7,6 +7,8 @@ export type {
   HubCompanyDetails,
   HubCustomer,
   HubCustomerList,
+  HubDocument,
+  HubDocumentPreview,
   HubDrive,
   HubFileAuthor,
   HubFileChange,
@@ -19,7 +21,10 @@ export type {
   HubFileTransfer,
   HubFileVersion,
   HubFileWriteResult,
+  HubSavedDocument,
   HubSelectedCompany,
+  HubSkin,
+  HubWorkbookSheet,
 } from "./hub/index.ts";
 export type {
   ElicitationContext,
