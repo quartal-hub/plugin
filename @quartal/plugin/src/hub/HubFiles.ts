@@ -561,7 +561,7 @@ export class HubFiles {
   refOf(entry: HubFileEntry, options: { explicitOwner?: boolean } = {}): HubFileRef {
     return formatHubFileRef({
       owner: options.explicitOwner ? entry.owner : TOKEN_OWNER,
-      path: entry.path,
+      path: `/${entry.drive}${entry.path}`,
       ...(entry.version ? { version: entry.version } : {}),
     });
   }

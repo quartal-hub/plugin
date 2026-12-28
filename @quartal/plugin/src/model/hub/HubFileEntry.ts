@@ -11,9 +11,12 @@ export interface HubFileEntry {
   owner: string;
   /** Id of the drive the entry is on. */
   drive: string;
-  /** Path of the entry, e.g. `/data/raportit/2026.md`. */
+  /**
+   * Path of the entry within its drive, e.g. `/raportit/2026.md` on the drive `data`. The methods of
+   * `HubFiles` take the drive first: `/${entry.drive}${entry.path}`.
+   */
   path: string;
-  /** Path of the parent folder. */
+  /** Path of the parent folder within the drive. */
   parent: string;
   /** File or folder name. */
   name: string;

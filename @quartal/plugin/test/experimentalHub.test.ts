@@ -205,7 +205,7 @@ describe("HubFiles", () => {
         return json({ company: { companyId: "c1", name: "Acme", businessId: null, isAccountingFirm: false } });
       }
       return json({
-        entry: { owner: "c1", path: "/inbox/a b.pdf", mimeType: "application/pdf", isFolder: false, version: "v3" },
+        entry: { owner: "c1", drive: "inbox", path: "/a b.pdf", mimeType: "application/pdf", isFolder: false, version: "v3" },
         encoding: "base64",
         content: Buffer.from("%PDF").toString("base64"),
       });
