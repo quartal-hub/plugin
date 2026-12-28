@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => {
         "^/.*\\.(png|jpe?g|gif|webp|svg|ico|pdf|woff2?|ttf|eot|mp4|webm)$": apiTarget,
       },
     },
-    // Library build: a self-contained ES module (vue, router, redoc/swagger chunks bundled) that
+    // Library build: a self-contained ES module (vue, router, swagger chunk bundled) that
     // the website's /plugin-index page imports. `vite dev` still serves index.html for local SPA
     // development against the proxy above.
     build: {

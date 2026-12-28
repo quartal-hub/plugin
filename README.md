@@ -85,7 +85,7 @@ MCP tools are great for AI agents, but when you are creating an app or integrati
 ![plugins-coding](docs/img/plugins-coding.svg)
 We generate documentation about all this as:
 - A docs site for human developers, served by the plugin itself at `/`
-- Swagger UI and Redoc for testing and reading the REST API
+- Swagger UI for testing and reading the REST API
 - A tool and widget tester for calling the tools over MCP and previewing their widgets
 - Embedding instructions per widget (`/widgets/<toolId>/embed.md`) with ready-made prompts for coding agents such as Claude Code, Cursor or Lovable
 

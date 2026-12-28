@@ -77,7 +77,7 @@ export function registerDocsSpaRoutes(app: Hono, options?: DocsSpaRouteOptions):
 
   app.get("/mcp.html", (c) => c.redirect("/#/mcp", 302));
   app.get("/swagger.html", (c) => c.redirect("/#/api/swagger", 302));
-  app.get("/docs.html", (c) => c.redirect("/#/api/redoc", 302));
+  app.get("/docs.html", (c) => c.redirect("/#/api/swagger", 302));
   app.get("/skills.html", (c) => {
     const skill = new URL(c.req.url).searchParams.get("skill");
     const dest = skill ? `/#/skills/${encodeURIComponent(skill)}` : "/#/skills";

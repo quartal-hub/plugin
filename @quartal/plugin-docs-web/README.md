@@ -1,8 +1,8 @@
 # @quartal/plugin-docs-web
 
 The docs UI for Quartal Plugins (tools / MCP servers / skills / agents / widgets / API overview)
-as an embeddable library. A self-contained ES module — Vue, the router, and the lazy Swagger /
-ReDoc views are bundled; installing it adds no other dependencies.
+as an embeddable library. A self-contained ES module — Vue, the router, and the lazy Swagger UI
+view are bundled; installing it adds no other dependencies.
 
 Every Quartal Plugin serves this UI at `/` out of the box (fetched from the published shell on
 plugin.quartal.com — see `docsShell.ts` in `@quartal/plugin`). Install the package only when you
