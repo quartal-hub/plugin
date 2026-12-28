@@ -1,5 +1,15 @@
 # @quartal/plugin
 
+## 2.1.0
+
+### Minor Changes
+
+- befaf72: The experimental Quartal Hub context has `hub.docs`: PDFs, HTML previews and Excel workbooks with the company's own look, made by Quartal Docs, and `hub.docs.getSkin()` for the company's current skin.
+
+### Patch Changes
+
+- befaf72: `HubFiles.refOf(entry)` includes the drive. Quartal Files gives an entry's `path` within its drive, so the reference pointed to a file that does not exist: `qrtl://~/raportit/2026.pdf` instead of `qrtl://~/data/raportit/2026.pdf`.
+
 ## 2.0.0
 
 ### Major Changes
