@@ -20,9 +20,7 @@ const storyRouter = createRouter({
     { path: "/widgets", name: "widgets", component: { template: "<div />" } },
     { path: "/resources", name: "resources", component: { template: "<div />" } },
     { path: "/prompts", name: "prompts", component: { template: "<div />" } },
-    { path: "/api", name: "api", component: { template: "<div />" } },
     { path: "/api/swagger", name: "apiSwagger", component: { template: "<div />" } },
-    { path: "/api/redoc", name: "apiRedoc", component: { template: "<div />" } },
     { path: "/mcp", name: "mcp", component: { template: "<div />" } },
   ],
 });

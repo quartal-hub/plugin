@@ -25,8 +25,3 @@ declare module "swagger-ui-dist/swagger-ui-es-bundle.js" {
 
   export default function SwaggerUIBundle(config: SwaggerUiConfig): unknown;
 }
-
-declare module "redoc/bundles/redoc.standalone.js?url" {
-  const url: string;
-  export default url;
-}

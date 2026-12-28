@@ -11,9 +11,6 @@
   margin-left: -10px;
  }
 
- .q-plugin-redoc-view {
- }
-
 .q-plugin-summary .q-plugin-summary__title {
   /* Skins may adjust plugin title typography */
 }
@@ -146,10 +143,6 @@
 
 .q-plugin-swagger-view__ui .swagger-ui .opblock.opblock-post .opblock-summary {
   border-color: var(--bs-secondary);
-}
-
-.q-plugin-redoc-view__ui {
-  min-height: 70vh;
 }
 
 /* McpToolTester / McpWidget */

@@ -88,7 +88,7 @@ assets stay public.
 
 | Endpoint | Returns |
 |---|---|
-| `GET /` | The built-in docs site (single-page app) with pages for tools, skills, agents, widgets, prompts and the API (Swagger and Redoc views). Served from your plugin's origin; its scripts and styles load from the published shell on plugin.quartal.com (override with the `QRTL_DOCS_WEB_URL` env var). |
+| `GET /` | The built-in docs site (single-page app) with pages for tools, skills, agents, widgets, prompts and the API (Swagger UI). Served from your plugin's origin; its scripts and styles load from the published shell on plugin.quartal.com (override with the `QRTL_DOCS_WEB_URL` env var). |
 | `GET /mcp.html`, `/swagger.html`, `/docs.html`, `/skills.html`, `/agents.html` | Convenience redirects into the docs site. |
 | `GET /*` | Anything else falls through to the plugin's `public/` folder. |
 

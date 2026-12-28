@@ -6,7 +6,7 @@ order: 8
 ---
 
 Every plugin serves a **docs site** at `/`: the About page with your README, the Tools index with
-every REST route and MCP tool name, the skills, agents, widgets and prompts, Swagger UI and ReDoc,
+every REST route and MCP tool name, the skills, agents, widgets and prompts, Swagger UI
 and the MCP connection details. It is rendered from the plugin's own metadata, so it is always
 complete and always current.
 
@@ -125,7 +125,7 @@ follows the rest of the skin:
 | `q-plugin-tool-group` | One class of tools |
 | `q-plugin-tool-detail`, `q-plugin-type-doc` | One tool, and the types it uses |
 | `q-plugin-prompt-detail` | One MCP prompt |
-| `q-plugin-swagger-view`, `q-plugin-redoc-view` | The embedded Swagger UI and ReDoc |
+| `q-plugin-swagger-view` | The embedded Swagger UI |
 
 The same skin can serve your [widgets](/docs/widgets/mcp-apps-widgets): they are your own pages,
 so link the stylesheet from their layout and the agent's chat shows the plugin's look there too.
@@ -145,7 +145,7 @@ The page is detected when the server starts, so restart `astro dev` after adding
 
 The docs site is published as the npm package
 [`@quartal/plugin-docs-web`](https://www.npmjs.com/package/@quartal/plugin-docs-web): one ES module
-with Vue, the router and the lazy Swagger UI and ReDoc views bundled. Mount it on your page and you
+with Vue, the router and the lazy Swagger UI view bundled. Mount it on your page and you
 have your own header, navigation and content around the complete docs UI:
 
 ```bash

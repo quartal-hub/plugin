@@ -1,6 +1,5 @@
 import { createRouter, createWebHashHistory } from "vue-router";
 import HomeView from "./views/HomeView.vue";
-import ApiView from "./views/ApiView.vue";
 import McpView from "./views/McpView.vue";
 import SkillsView from "./views/SkillsView.vue";
 import AgentsView from "./views/AgentsView.vue";
@@ -53,9 +52,10 @@ export const router = createRouter({
       props: (route) => ({ promptName: route.params.promptName }),
     },
     { path: "/resources", name: "resources", component: ResourcesView },
-    { path: "/api", name: "api", component: ApiView },
+    { path: "/api", name: "api", redirect: "/api/swagger" },
     { path: "/api/swagger", name: "apiSwagger", component: () => import("./views/SwaggerView.vue") },
-    { path: "/api/redoc", name: "apiRedoc", component: () => import("./views/ReDocView.vue") },
+    // `/docs.html` of plugins on an earlier @quartal/plugin leads here.
+    { path: "/api/redoc", redirect: "/api/swagger" },
     { path: "/mcp", name: "mcp", component: McpView },
   ],
 });

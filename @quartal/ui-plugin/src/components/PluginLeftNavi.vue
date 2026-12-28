@@ -264,40 +264,13 @@ function toggleGroup(className: string) {
         <span v-if="plugin.resources.length" class="q-plugin-left-navi__count">{{ plugin.resources.length }}</span>
       </RouterLink>
 
-      <div class="list-group-item p-0 border-0">
-        <button
-          type="button"
-          class="list-group-item list-group-item-action w-100 d-flex justify-content-between align-items-center"
-          :class="{ active: isSectionActive('api') }"
-          @click="toggleSection('api')"
-        >
-          <span>Rest API</span>
-          <i class="bi" :class="isSectionOpen('api') ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
-        </button>
-        <div v-show="isSectionOpen('api')" class="list-group list-group-flush q-plugin-left-navi__children">
-          <RouterLink
-            to="/api"
-            class="list-group-item list-group-item-action text-truncate"
-            :class="{ active: route.path === '/api' }"
-          >
-            Overview
-          </RouterLink>
-          <RouterLink
-            to="/api/swagger"
-            class="list-group-item list-group-item-action text-truncate"
-            :class="{ active: route.path === '/api/swagger' }"
-          >
-            Swagger UI
-          </RouterLink>
-          <RouterLink
-            to="/api/redoc"
-            class="list-group-item list-group-item-action text-truncate"
-            :class="{ active: route.path === '/api/redoc' }"
-          >
-            ReDoc
-          </RouterLink>
-        </div>
-      </div>
+      <RouterLink
+        to="/api/swagger"
+        class="list-group-item list-group-item-action text-truncate d-flex justify-content-between align-items-center"
+        :class="{ active: isSectionActive('api') }"
+      >
+        Rest API
+      </RouterLink>
 
       <RouterLink
         to="/mcp"
