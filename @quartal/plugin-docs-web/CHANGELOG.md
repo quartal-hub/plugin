@@ -1,5 +1,15 @@
 # @quartal/plugin-docs-web
 
+## 2.1.0
+
+### Minor Changes
+
+- c5b70bc: The docs site shows the REST API in Swagger UI only: *Rest API* in the navigation opens it directly, and the ReDoc page is gone. `/docs.html` leads to Swagger UI.
+
+### Patch Changes
+
+- 0152eb5: The docs site reads the plugin it is served by, also under a path of its host (`https://example.com/operator/`): its data, Swagger, MCP and widget addresses are relative to the page, and the sign-in is kept per path.
+
 ## 2.0.0
 
 ### Major Changes

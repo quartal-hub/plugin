@@ -1,5 +1,11 @@
 # @quartal/ui-plugin
 
+## 2.1.0
+
+### Minor Changes
+
+- c5b70bc: The docs site shows the REST API in Swagger UI only: *Rest API* in the navigation opens it directly, and the ReDoc page is gone. `/docs.html` leads to Swagger UI.
+
 ## 2.0.0
 
 ### Major Changes
