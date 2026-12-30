@@ -1,5 +1,13 @@
 # @quartal/plugin-vue
 
+## 2.0.2
+
+### Patch Changes
+
+- Updated dependencies [c5b70bc]
+- Updated dependencies [377bd0b]
+  - @quartal/plugin@2.2.0
+
 ## 2.0.1
 
 ### Patch Changes
