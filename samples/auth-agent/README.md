@@ -19,7 +19,7 @@ The `Workspace` tools use the experimental Quartal Hub context (`getExperimental
 |---|---|
 | `listMyCompanies` | The caller's companies and the selected one |
 | `selectCompany` | Selects the company the other tools work in (kept per user) |
-| `listFiles` | A folder of the selected company's files; `/` lists the drives |
+| `listFiles` | A folder of the selected company's files, the root `/` by default |
 | `getFile` | A text file's content |
 | `saveNote` | Saves a Markdown note to `/data/notes/`, through the `QFsSource` interface of `@quartal/core` |
 

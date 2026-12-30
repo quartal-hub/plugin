@@ -20,7 +20,7 @@ signed-in user:
 | --- | --- |
 | `companies` | The companies the user is linked to, an Advisory's customers, and the company the user has selected to work in |
 | Settings | The plugin's settings and secrets, set by the Advisory in the Hub: `getHubConfig()` of `@quartal/hub-plugin` (below) |
-| `files` | A company's drives, folders and files: reading, writing, versions, search and the change feed |
+| `files` | A company's folders and files: reading, writing, versions, search and the change feed |
 | `fsSource()` | The same files as a `QFsSource` of `@quartal/core` |
 | `docs` | Documents with the company's own look: HTML previews, PDFs and Excel workbooks, and the company's current skin |
 
@@ -181,8 +181,8 @@ signing key. Use settings for anything a company or a channel may set differentl
 
 ## Files
 
-One company's files in Quartal Files. Paths start with the drive, e.g. `/data/raportit/2026.md`;
-`/` lists the drives. Every method takes an `owner` option — the company's Quartal IAM id — that
+One company's files in Quartal Files. A path is the full path from the root `/`, e.g.
+`/data/raportit/2026.md`. A new company has no folders; a write creates the ones it needs. Every method takes an `owner` option — the company's Quartal IAM id — that
 defaults to the selected company; with neither, the call throws. Every change is kept as a version,
 with the user (or the agent acting for them) as its author.
 
@@ -190,7 +190,6 @@ with the user (or the agent acting for them) as its author.
 
 | Method | Returns |
 | --- | --- |
-| `listDrives()` | The company's drives |
 | `list(path, { recursive?, limit? })` | The children of a folder, folders first |
 | `getEntry(path)` | One file or folder, without its content |
 | `getContent(path, { version? })` | The content: text as `utf8`, anything else as `base64` |
@@ -205,11 +204,11 @@ with the user (or the agent acting for them) as its author.
 | `write(path, content, { ifMatch?, mimeType?, type?, message?, mkdirp? })` | Writes text or bytes, creating missing folders; identical content changes nothing |
 | `mkdir(path, { recursive?, ifNotExists? })` | Creates a folder |
 | `delete(path, { recursive?, force? })` | Deletes a file, or a folder with `recursive` |
-| `move(from, to, { overwrite? })` | Renames or moves within a drive |
+| `move(from, to, { overwrite? })` | Renames or moves a file or folder |
 | `copy(from, to, { overwrite?, recursive? })` | Copies a file or folder |
 | `setProps(path, props, { merge?, ifMatch? })` | Sets searchable properties on an entry |
 | `restore(path, version)` | Makes an earlier version current again |
-| `createDrive(id, { name? })` | Creates a drive |
+| `setReadonly(path, readonly)` | Makes a file, or a folder and everything in it, read-only or writable again |
 | `upload(path, bytes, { … })` | Writes a file of any size through an upload URL (`getUploadUrl` + `commitUpload`) |
 
 Guard an edit against concurrent changes with `ifMatch`: pass the `version` you read, and the
@@ -226,11 +225,11 @@ await hub.files.write("/data/notes/today.md", content + "\n- done", { ifMatch: e
 
 | Method | Returns |
 | --- | --- |
-| `glob(pattern, { drive?, cwd?, limit? })` | Files whose path matches a glob pattern |
-| `grep(query, { drive?, cwd?, include?, caseInsensitive?, maxMatches? })` | Lines of text files that contain the text |
-| `search({ types?, pathPrefix?, props?, … })` | Entries by `type`, path prefix and properties |
-| `getSnapshot({ drive?, inlineMax? })` | A whole drive and the change cursor it matches |
-| `listChanges({ since?, drive?, limit? })` | Every change after a cursor — including other users' and agents' |
+| `glob(pattern, { cwd?, limit? })` | Files whose path matches a glob pattern |
+| `grep(query, { cwd?, include?, caseInsensitive?, maxMatches? })` | Lines of text files that contain the text |
+| `search({ types?, path?, props?, … })` | Entries by `type`, folder and properties |
+| `getSnapshot(path, { inlineMax? })` | A folder with everything in it and the change cursor it matches |
+| `listChanges({ since?, path?, limit? })` | Every change after a cursor — including other users' and agents' |
 
 ### As a `QFsSource`
 

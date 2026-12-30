@@ -31,7 +31,7 @@ qrtl://<company-id>/inbox/statement.pdf
 ```
 
 `~` is the company the caller's token is for — usually the only one, so references rarely need the
-company id. The first path segment is the drive. Pin a version (`?version=`) in references you
+company id. The rest is the file's full path. Pin a version (`?version=`) in references you
 store or pass on, so the file cannot change under them.
 
 ```ts
