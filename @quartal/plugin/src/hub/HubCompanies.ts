@@ -96,7 +96,7 @@ export class HubCompanies {
    * ```ts
    * const hub = getExperimentalHubContext(ctx);
    * await hub.companies.setSelected(input.companyId);
-   * const files = await hub.files.list("/"); // the selected company's drives
+   * const files = await hub.files.list("/"); // the selected company's top-level folders
    * ```
    */
   async setSelected(companyId: string | null): Promise<HubSelectedCompany | null> {

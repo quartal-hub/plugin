@@ -5,20 +5,15 @@ import type { HubFileAuthor } from "./HubFileAuthor.ts";
  * @experimental Part of the experimental Quartal Hub services; the shape may change.
  */
 export interface HubFileEntry {
-  /** Full URI of the entry, including the owner and the drive. */
+  /** Full URI of the entry, including the owner. */
   uri: string;
   /** The company whose file this is: its Quartal IAM id. */
   owner: string;
-  /** Id of the drive the entry is on. */
-  drive: string;
-  /**
-   * Path of the entry within its drive, e.g. `/raportit/2026.md` on the drive `data`. The methods of
-   * `HubFiles` take the drive first: `/${entry.drive}${entry.path}`.
-   */
+  /** Full path of the entry, e.g. `/data/raportit/2026.md`; `/` for the root. The methods of `HubFiles` take it as it is. */
   path: string;
-  /** Path of the parent folder within the drive. */
+  /** Full path of the parent folder; empty for the root. */
   parent: string;
-  /** File or folder name. */
+  /** File or folder name; empty for the root. */
   name: string;
   /** Stable id of the entry. */
   id?: string;

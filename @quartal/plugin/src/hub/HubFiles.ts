@@ -1,5 +1,4 @@
 import type {
-  HubDrive,
   HubFileChangePage,
   HubFileContent,
   HubFileEntry,
@@ -43,8 +42,9 @@ export interface HubFileWriteOptions extends HubFilesOwnerOption {
 }
 
 /**
- * A company's files in Quartal Files: drives, folders, file contents, versions, search and the
- * change feed. Paths start with the drive, e.g. `/data/raportit/2026.md`; `/` is the list of drives.
+ * A company's files in Quartal Files: folders, file contents, versions, search and the change feed.
+ * A company has one tree of files, and a path is the full path from its root `/`, e.g.
+ * `/data/raportit/2026.md`. A new company has no folders; a write creates the folders it needs.
  *
  * Every call works on the files of one company, the `owner`. It defaults to the company the user
  * has selected (`hub.companies.setSelected()`), so a tool can work in "the current company"
@@ -64,37 +64,10 @@ export class HubFiles {
     private readonly companies: HubCompanies,
   ) {}
 
-  // ---------------------------------------------------------------- drives
-
-  /**
-   * The company's drives.
-   * @param options The company.
-   * @returns The drives.
-   */
-  async listDrives(options: HubFilesOwnerOption = {}): Promise<HubDrive[]> {
-    const res = await this.files.get<{ drives: HubDrive[] }>("/api/drives", { owner: await this.owner(options) });
-    return res.drives;
-  }
-
-  /**
-   * Creates a drive. An existing drive is returned as it is.
-   * @param id Id of the drive: the first segment of the paths on it, e.g. `data`.
-   * @param options The company, and the display name.
-   * @returns The drive.
-   */
-  async createDrive(id: string, options: HubFilesOwnerOption & {
-    /** Display name of the drive. */
-    name?: string;
-  } = {}): Promise<HubDrive> {
-    return this.files.request<HubDrive>("POST", "/api/drives", {
-      body: { owner: await this.owner(options), id, name: options.name },
-    });
-  }
-
   // ---------------------------------------------------------------- reading
 
   /**
-   * The children of a folder, folders first; `/` lists the drives.
+   * The children of a folder, folders first; `/` is the root.
    * @param path The folder, e.g. `/data/raportit`.
    * @param options The company, and whether to list every descendant.
    * @returns The entries.
@@ -260,7 +233,7 @@ export class HubFiles {
   }
 
   /**
-   * Renames or moves a file or folder within one drive.
+   * Renames or moves a file or folder, a top-level folder included.
    * @param from The current path.
    * @param to The new path.
    * @param options The company, and whether to replace an existing destination.
@@ -311,6 +284,20 @@ export class HubFiles {
     const { merge, ifMatch } = options;
     return this.files.request<HubFileEntry>("POST", "/api/files/set-props", {
       body: { owner: await this.owner(options), path, props, merge, ifMatch },
+    });
+  }
+
+  /**
+   * Makes a file or folder read-only, or writable again. A read-only folder covers everything in it
+   * at any depth: every change there is refused (`EPERM`) for everyone, e.g. the folder of a closed year.
+   * @param path The file or folder, e.g. `/data/raportit/2026`.
+   * @param readonly `true` for read-only, `false` for writable.
+   * @param options The company.
+   * @returns The entry with its new state.
+   */
+  async setReadonly(path: string, readonly: boolean, options: HubFilesOwnerOption = {}): Promise<HubFileEntry> {
+    return this.files.request<HubFileEntry>("POST", "/api/files/set-readonly", {
+      body: { owner: await this.owner(options), path, readonly },
     });
   }
 
@@ -410,16 +397,14 @@ export class HubFiles {
    * @returns The matching entries.
    */
   async glob(pattern: string, options: HubFilesOwnerOption & {
-    /** Search only this drive. */
-    drive?: string;
-    /** Match the pattern relative to this folder. */
+    /** Match the pattern relative to this folder, e.g. `/data` (default all of the company's files). */
     cwd?: string;
     /** At most this many entries. */
     limit?: number;
   } = {}): Promise<HubFileEntry[]> {
-    const { drive, cwd, limit } = options;
+    const { cwd, limit } = options;
     const res = await this.files.request<{ entries: HubFileEntry[] }>("POST", "/api/files/glob", {
-      body: { owner: await this.owner(options), pattern, drive, cwd, limit },
+      body: { owner: await this.owner(options), pattern, cwd, limit },
     });
     return res.entries;
   }
@@ -431,9 +416,7 @@ export class HubFiles {
    * @returns The matching lines with their files.
    */
   async grep(query: string, options: HubFilesOwnerOption & {
-    /** Search only this drive. */
-    drive?: string;
-    /** Search only under this folder. */
+    /** Search only under this folder, e.g. `/data` (default all of the company's files). */
     cwd?: string;
     /** Search only files whose path matches one of these glob patterns. */
     include?: string[];
@@ -442,25 +425,23 @@ export class HubFiles {
     /** At most this many matches. */
     maxMatches?: number;
   } = {}): Promise<HubFileGrepMatch[]> {
-    const { drive, cwd, include, caseInsensitive, maxMatches } = options;
+    const { cwd, include, caseInsensitive, maxMatches } = options;
     const res = await this.files.request<{ matches: HubFileGrepMatch[] }>("POST", "/api/files/grep", {
-      body: { owner: await this.owner(options), query, drive, cwd, include, caseInsensitive, maxMatches },
+      body: { owner: await this.owner(options), query, cwd, include, caseInsensitive, maxMatches },
     });
     return res.matches;
   }
 
   /**
-   * Entries by application-defined type, path prefix and properties, ordered by path.
+   * Entries by application-defined type, folder and properties, ordered by path.
    * @param options The company and the criteria.
    * @returns The matching entries, with the text of small text files when `inlineMax` is set.
    */
   async search(options: HubFilesOwnerOption & {
-    /** Search only this drive. */
-    drive?: string;
     /** Only files of these types (see {@link HubFileWriteOptions.type}). */
     types?: string[];
-    /** Only entries whose path starts with this. */
-    pathPrefix?: string;
+    /** Only this file or folder and what is in it, e.g. `/data/raportit` (default everything). */
+    path?: string;
     /** Only entries whose properties include these values. */
     props?: Record<string, unknown>;
     /** Include folders (default false). */
@@ -470,9 +451,9 @@ export class HubFiles {
     /** At most this many entries. */
     limit?: number;
   } = {}): Promise<HubFileItem[]> {
-    const { drive, types, pathPrefix, props, includeFolders, inlineMax, limit } = options;
+    const { types, path, props, includeFolders, inlineMax, limit } = options;
     const res = await this.files.request<{ items: HubFileItem[] }>("POST", "/api/sync/search", {
-      body: { owner: await this.owner(options), drive, types, pathPrefix, props, includeFolders, inlineMax, limit },
+      body: { owner: await this.owner(options), types, path, props, includeFolders, inlineMax, limit },
     });
     return res.items;
   }
@@ -480,20 +461,19 @@ export class HubFiles {
   // ---------------------------------------------------------------- change feed
 
   /**
-   * A whole drive and the change cursor it matches, read at one instant: the starting point for
-   * keeping a copy in sync with {@link HubFiles.listChanges}.
-   * @param options The company, the drive, and how much text to include.
+   * A folder with everything in it and the change cursor it matches, read at one instant: the
+   * starting point for keeping a copy in sync with {@link HubFiles.listChanges}.
+   * @param path The folder, e.g. `/data`; `/` for all of the company's files.
+   * @param options The company, and how much text to include.
    * @returns The snapshot.
    */
-  async getSnapshot(options: HubFilesOwnerOption & {
-    /** The drive (default `data`). */
-    drive?: string;
+  async getSnapshot(path: string, options: HubFilesOwnerOption & {
     /** Include the text of text files up to this many bytes. */
     inlineMax?: number;
   } = {}): Promise<HubFileSnapshot> {
     return this.files.get<HubFileSnapshot>("/api/sync/snapshot", {
       owner: await this.owner(options),
-      drive: options.drive,
+      path,
       inlineMax: options.inlineMax,
     });
   }
@@ -508,16 +488,16 @@ export class HubFiles {
   async listChanges(options: HubFilesOwnerOption & {
     /** The cursor of the last page or snapshot read (default 0: from the start). */
     since?: number;
-    /** Only changes in this drive. */
-    drive?: string;
+    /** Only changes to this file or folder and to what is in it, e.g. `/data` (default everything). */
+    path?: string;
     /** At most this many changes (default and maximum 1000). */
     limit?: number;
   } = {}): Promise<HubFileChangePage> {
-    const { since, drive, limit } = options;
+    const { since, path, limit } = options;
     return this.files.get<HubFileChangePage>("/api/sync/changes", {
       owner: await this.owner(options),
       since,
-      drive,
+      path,
       limit,
     });
   }
@@ -561,7 +541,7 @@ export class HubFiles {
   refOf(entry: HubFileEntry, options: { explicitOwner?: boolean } = {}): HubFileRef {
     return formatHubFileRef({
       owner: options.explicitOwner ? entry.owner : TOKEN_OWNER,
-      path: `/${entry.drive}${entry.path}`,
+      path: entry.path,
       ...(entry.version ? { version: entry.version } : {}),
     });
   }

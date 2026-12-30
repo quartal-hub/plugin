@@ -32,7 +32,6 @@ export type {
   HubCustomerList,
   HubDocument,
   HubDocumentPreview,
-  HubDrive,
   HubFileAuthor,
   HubFileChange,
   HubFileChangePage,

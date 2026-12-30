@@ -1,4 +1,4 @@
-import { FsError } from "@quartal/core";
+import { FsAddress, FsError } from "@quartal/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   EXPERIMENTAL_HUB_SERVICE_URLS,
@@ -152,9 +152,9 @@ describe("HubFiles", () => {
   it("uses an explicit owner, and posts the search requests", async () => {
     respond = () => json({ entries: [], matches: [] });
     const { files } = getExperimentalHubContext(ctx);
-    await files.glob("**/*.md", { owner: "c2", drive: "data" });
+    await files.glob("**/*.md", { owner: "c2", cwd: "/data" });
     await files.grep("ALV", { owner: "c2", caseInsensitive: true });
-    expect(calls[0]).toMatchObject({ method: "POST", body: { owner: "c2", pattern: "**/*.md", drive: "data" } });
+    expect(calls[0]).toMatchObject({ method: "POST", body: { owner: "c2", pattern: "**/*.md", cwd: "/data" } });
     expect(calls[0].url.pathname).toBe("/api/files/glob");
     expect(calls[1]).toMatchObject({ method: "POST", body: { owner: "c2", query: "ALV", caseInsensitive: true } });
   });
@@ -186,16 +186,34 @@ describe("HubFiles", () => {
   });
 
   it("reads the change feed after a cursor", async () => {
-    respond = () => json({ changes: [{ seq: 8, op: "changed", path: "/a.md" }], cursor: 8, hasMore: false });
-    const page = await getExperimentalHubContext(ctx).files.listChanges({ owner: "c1", since: 7, drive: "data" });
+    respond = () => json({ changes: [{ seq: 8, op: "changed", path: "/data/a.md" }], cursor: 8, hasMore: false });
+    const page = await getExperimentalHubContext(ctx).files.listChanges({ owner: "c1", since: 7, path: "/data" });
     expect(page.cursor).toBe(8);
     expect(calls[0].url.pathname).toBe("/api/sync/changes");
-    expect(Object.fromEntries(calls[0].url.searchParams)).toEqual({ owner: "c1", since: "7", drive: "data" });
+    expect(Object.fromEntries(calls[0].url.searchParams)).toEqual({ owner: "c1", since: "7", path: "/data" });
+  });
+
+  it("searches and copies a folder by its full path", async () => {
+    respond = () => json({ path: "/data", cursor: 3, items: [] });
+    const { files } = getExperimentalHubContext(ctx);
+    await files.search({ owner: "c1", types: ["report"], path: "/data/raportit" });
+    expect(calls[0].body).toEqual({ owner: "c1", types: ["report"], path: "/data/raportit" });
+    expect((await files.getSnapshot("/data", { owner: "c1" })).path).toBe("/data");
+    expect(calls[1].url.pathname).toBe("/api/sync/snapshot");
+    expect(Object.fromEntries(calls[1].url.searchParams)).toEqual({ owner: "c1", path: "/data" });
+  });
+
+  it("makes a folder read-only", async () => {
+    respond = () => json({ path: "/data/2025", isReadOnly: true });
+    const entry = await getExperimentalHubContext(ctx).files.setReadonly("/data/2025", true, { owner: "c1" });
+    expect(entry.isReadOnly).toBe(true);
+    expect(calls[0]).toMatchObject({ method: "POST", body: { owner: "c1", path: "/data/2025", readonly: true } });
+    expect(calls[0].url.pathname).toBe("/api/files/set-readonly");
   });
 
   it("asks for an owner when no company is selected", async () => {
     const { files } = getExperimentalHubContext(ctx);
-    await expect(files.listDrives()).rejects.toThrow(/No company selected/);
+    await expect(files.list("/")).rejects.toThrow(/No company selected/);
     expect(calls).toHaveLength(0);
   });
 
@@ -205,7 +223,7 @@ describe("HubFiles", () => {
         return json({ company: { companyId: "c1", name: "Acme", businessId: null, isAccountingFirm: false } });
       }
       return json({
-        entry: { owner: "c1", drive: "inbox", path: "/a b.pdf", mimeType: "application/pdf", isFolder: false, version: "v3" },
+        entry: { owner: "c1", path: "/inbox/a b.pdf", mimeType: "application/pdf", isFolder: false, version: "v3" },
         encoding: "base64",
         content: Buffer.from("%PDF").toString("base64"),
       });
@@ -232,17 +250,26 @@ describe("Quartal Files references", () => {
     expect(parseHubFileRef("qrtl://c1/data/x%40y.txt?version=v9")).toEqual({ owner: "c1", path: "/data/x@y.txt", version: "v9" });
     expect(formatHubFileRef({ owner: "~", path: "/data/x@y.txt", version: "v9" })).toBe("qrtl://~/data/x%40y.txt?version=v9");
     expect(() => parseHubFileRef("/data/x.txt")).toThrow(/Not a Quartal Files reference/);
-    expect(() => parseHubFileRef("qrtl://c1")).toThrow(/owner and a drive/);
+    expect(() => parseHubFileRef("qrtl://c1")).toThrow(/owner and a path/);
   });
 });
 
 describe("fsSource (QFsSource)", () => {
-  it("works on one company's files at /{drive}/{path} addresses", async () => {
-    respond = () => json({ entry: { path: "/notes/a.md" }, created: true, unchanged: false, deduped: false });
+  it("works on one company's files at full paths", async () => {
+    respond = () => json({ entry: { path: "/data/notes/a.md" }, created: true, unchanged: false, deduped: false });
     const fs = getExperimentalHubContext(ctx).fsSource("c1");
     const result = await fs.write("/data/notes/a.md", "# A", { ifMatch: "v1" });
     expect(result.unchanged).toBe(false);
     expect(calls[0].body).toMatchObject({ owner: "c1", path: "/data/notes/a.md", content: "# A", ifMatch: "v1" });
+  });
+
+  it("gives entries whose address FsAddress.of() of @quartal/core reads", async () => {
+    const entry = (path: string, isFolder: boolean) => ({ path, parent: "", name: path.split("/").at(-1), isFolder });
+    respond = () => json({ entries: [entry("/", true), entry("/data", true), entry("/data/raportit/2026.md", false), entry("/muistio.md", false)] });
+    const entries = await getExperimentalHubContext(ctx).fsSource("c1").list("/", { recursive: true });
+    expect(entries.map((e) => FsAddress.of(e))).toEqual(["/", "/data", "/data/raportit/2026.md", "/muistio.md"]);
+    expect(entries.map((e) => e.name || e.drive)).toEqual(["", "data", "2026.md", "muistio.md"]);
+    expect(entries[2]).toMatchObject({ drive: "data", path: "/raportit/2026.md", parent: "/raportit" });
   });
 
   it("rejects with FsError codes, from the service's code or else the status", async () => {

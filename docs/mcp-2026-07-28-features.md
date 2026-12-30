@@ -8,7 +8,7 @@
 > `qrtl://` references in `@quartal/plugin/hub`, and the files extension in `@quartal/plugin/files`.
 > The Quartal Files plugin side (tools, resources, skill, widget, Directory listing) is in the
 > Quartal Files project. Deviations from the analysis below: Quartal Files already used
-> `qrtl://<owner>/<drive>/<path>` URIs, so references are `qrtl://` (not `qrtl://`) and a version
+> `qrtl://<owner>/<path>` URIs, so references are `qrtl://` (not `qrtl://`) and a version
 > is pinned with `?version=` (file names may contain `@`); and because the Quartal Files plugin is
 > itself a Quartal plugin, the files extension (`McpFile`, `upload_required`, file staging) is
 > implemented generically in the framework — only the Files plugin needs a Directory listing.
@@ -437,10 +437,10 @@ Skills over MCP will add `skill://` resources through the SDK.
 - **Tool results with `resource_link`**: let tools return `ctx.resources.link(uri)` so large content
   is not inlined; hosts read it on demand. Pairs well with Files.
 - **Quartal Files as a resource provider** — served by the Quartal Files plugin, built on a reusable
-  provider in `@quartal/plugin/hub` (`resources: [hubFiles({ drives })]` in `qrtl.config`) so other
+  provider in `@quartal/plugin/hub` (`resources: [hubFiles({ folders })]` in `qrtl.config`) so other
   Hub plugins can expose a scoped part of the file system too. URIs follow
   [Quartal Files URIs](#quartal-files-uris): template `qrtl://~/{+path}` (plus the explicit-owner
-  form for multi-company tokens); `resources/list` = drive roots / recent files (paginated) under
+  form for multi-company tokens); `resources/list` = top-level folders / recent files (paginated) under
   `~`; `resources/read` = `HubFiles.getContent` (text → `text`, binary → `blob`, too big → error
   pointing to `downloadFile`). Per-user, so `cacheScope: "private"`. Later: dynamic skills stored in
   Quartal Files.

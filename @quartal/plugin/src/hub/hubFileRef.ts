@@ -1,5 +1,5 @@
 /**
- * A reference to a file in Quartal Files: `qrtl://<owner>/<drive>/<path>[?version=<id>]`.
+ * A reference to a file in Quartal Files: `qrtl://<owner>/<path>[?version=<id>]`.
  *
  * - `<owner>` is the company's Quartal IAM id, or `~` for "the company the caller's token is for"
  *   (the usual case: a token is issued for one organization, so references need not repeat it).
@@ -16,7 +16,7 @@ export type HubFileRef = string;
 export interface HubFileRefParts {
   /** The company's Quartal IAM id, or `~` for the company the token is for. */
   owner: string;
-  /** The file's path including the drive, e.g. `/data/reports/2026.pdf`. */
+  /** The file's full path, e.g. `/data/reports/2026.pdf`. */
   path: string;
   /** A pinned version, when the reference has one. */
   version?: string;
@@ -31,18 +31,18 @@ export const TOKEN_OWNER = "~";
  * Splits a `qrtl://` reference into owner, path and version.
  * @param ref The reference.
  * @returns The parts.
- * @throws When `ref` is not a `qrtl://<owner>/<drive>/…` reference.
+ * @throws When `ref` is not a `qrtl://<owner>/<path>` reference.
  */
 export function parseHubFileRef(ref: HubFileRef): HubFileRefParts {
   if (!ref.startsWith(HUB_FILE_REF_SCHEME)) {
-    throw new Error(`Not a Quartal Files reference (qrtl://<owner>/<drive>/<path>): ${ref}`);
+    throw new Error(`Not a Quartal Files reference (qrtl://<owner>/<path>): ${ref}`);
   }
   const rest = ref.slice(HUB_FILE_REF_SCHEME.length);
   const query = rest.indexOf("?");
   const location = query === -1 ? rest : rest.slice(0, query);
   const slash = location.indexOf("/");
   if (slash <= 0 || slash === location.length - 1) {
-    throw new Error(`A Quartal Files reference needs an owner and a drive: ${ref}`);
+    throw new Error(`A Quartal Files reference needs an owner and a path: ${ref}`);
   }
   const owner = decodeURIComponent(location.slice(0, slash));
   const path = location.slice(slash).split("/").map((segment) => decodeURIComponent(segment)).join("/");
@@ -52,7 +52,7 @@ export function parseHubFileRef(ref: HubFileRef): HubFileRefParts {
 
 /**
  * Builds a `qrtl://` reference.
- * @param parts Owner (an IAM id or `~`), path including the drive, and an optional version.
+ * @param parts Owner (an IAM id or `~`), the full path, and an optional version.
  * @returns The reference.
  */
 export function formatHubFileRef(parts: HubFileRefParts): HubFileRef {

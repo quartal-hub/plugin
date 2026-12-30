@@ -14,7 +14,7 @@ export interface WorkspaceCompany {
 
 /** A file or folder of the selected company. */
 export interface WorkspaceFile {
-  /** Path including the drive, e.g. `/data/notes/today.md`. */
+  /** Full path, e.g. `/data/notes/today.md`. */
   path: string;
   name: string;
   isFolder: boolean;
@@ -74,7 +74,7 @@ export class Workspace {
    */
   static async listFiles(
     input: {
-      /** The folder, e.g. `/data/notes`; `/` (default) lists the drives. */
+      /** The folder, e.g. `/data/notes`; the root `/` by default. */
       path?: string;
     },
     ctx: QuartalPluginContext,
@@ -85,8 +85,8 @@ export class Workspace {
     return {
       company: company.name,
       entries: entries.map((e) => ({
-        path: e.drive ? `/${e.drive}${e.path === "/" ? "" : e.path}` : "/",
-        name: e.name || e.drive,
+        path: e.path,
+        name: e.name,
         isFolder: e.isFolder,
         size: e.size,
         updatedAt: e.updatedAt,

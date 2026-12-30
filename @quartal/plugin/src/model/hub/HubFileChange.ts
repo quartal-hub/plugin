@@ -10,9 +10,7 @@ export interface HubFileChange {
   seq: number;
   /** What happened to the entry. */
   op: "created" | "changed" | "deleted";
-  /** The drive of the entry. */
-  drive: string;
-  /** Drive-absolute path of the entry. */
+  /** Full path of the entry. */
   path: string;
   /** Stable id of the entry. */
   id: string;

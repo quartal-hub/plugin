@@ -5,7 +5,6 @@ export type { HubCustomer } from "./HubCustomer.ts";
 export type { HubCustomerList } from "./HubCustomerList.ts";
 export type { HubDocument } from "./HubDocument.ts";
 export type { HubDocumentPreview } from "./HubDocumentPreview.ts";
-export type { HubDrive } from "./HubDrive.ts";
 export type { HubFileAuthor } from "./HubFileAuthor.ts";
 export type { HubFileChange } from "./HubFileChange.ts";
 export type { HubFileChangePage } from "./HubFileChangePage.ts";
